@@ -51,8 +51,18 @@ svg{display:block}
 .lhint{position:absolute;bottom:50px;left:0;right:0;font-size:13px;opacity:.8}
 
 /* home */
-.home{position:absolute;inset:0;z-index:5;padding:90px 26px 0}
-.mini{position:absolute;left:26px;right:26px;bottom:130px;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:24px;color:#263247}
+.home{position:absolute;inset:0;z-index:5;padding:82px 20px 120px}
+.mini{position:relative;left:auto;right:auto;bottom:auto;display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:14px;border-radius:24px;color:#263247;width:100%}
+.homecal{padding:13px 15px 12px;border-radius:24px;color:#263247;cursor:pointer}
+.homecal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.homecal-head b{font-size:17px}
+.homecal-head span{font-size:11px;color:#718097}
+.homecal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.homecal-grid span{font-size:11px;color:#78859a;padding:3px 0}
+.homecal-grid i{font-style:normal;font-size:12px;line-height:25px;height:25px;border-radius:50%;color:#34445d}
+.homecal-grid i.blank{visibility:hidden}
+.homecal-grid i.sun{color:#d4566a}
+.homecal-grid i.today{background:#34445d;color:#fff;font-weight:700}
 .mini .art{width:46px;height:46px;border-radius:13px;background:linear-gradient(145deg,#c9d9ed,#f3dfe4);display:grid;place-items:center;font-size:24px;cursor:pointer}
 .mini .mt{flex:1;min-width:0}.mini b{font-size:15px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .bar{height:4px;border-radius:2px;background:rgba(52,68,93,.2);margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--navy)}
@@ -153,13 +163,15 @@ svg{display:block}
 
   <div class="home" id="home">
     <div class="mini glass"><div class="art" id="oa">🎵</div><div class="mt"><b id="mtl" data-o="1">밤 열한 시의 건반</b><div class="bar"><i id="mbar"></i></div></div><button class="pbtn" id="mp">▶</button></div>
-    <div class="grid"><div><div class="ico" style="background:#f5f0e0">📷</div><div class="lab">카메라</div></div><div><div class="ico" style="background:#9ec9f0">☁️</div><div class="lab">날씨</div></div></div>
+    <div class="homecal glass" id="homecal" onclick="show('cal')">
+      <div class="homecal-head"><b id="hcal-title">202X년 9월</b><span>캘린더</span></div>
+      <div class="homecal-grid" id="hcal-grid"></div>
+    </div>
     <div class="dock">
       <div class="ico" style="background:#7fd49a" data-a="tel">📞</div>
       <div class="ico msgr" data-a="list"><svg><use href="#bub"/></svg><span class="badge" id="hbadge">0</span></div>
       <div class="ico" style="background:#ffe08a" data-a="memo">📝</div>
       <div class="ico" style="background:linear-gradient(#ffd3a6,#ff9a85)" data-a="music">🎵</div>
-      <div class="ico" style="background:#fff" data-a="cal">🗓️</div>
     </div>
   </div>
 
@@ -247,10 +259,10 @@ function openRoom(k){
 let noticeRun=false;
 function addMsg(k,x){if(cur===k)push(k,x);else R[k].m.push(x)}
 function runNotice(){if(noticeRun)return;noticeRun=true;const r=R.notice;
- addMsg('notice',['박서연','떠여니눈 띠드버거가 먹구시포용ㅇ']);const i=r.m.length-1;
- setTimeout(()=>{r.m[i][1]='삭제된 메시지입니다.';
-  if(cur==='notice'){const e=document.querySelector(`#cbody .m[data-i="${i}"] .bub`);if(e){e.textContent=r.m[i][1];e.classList.add('del')}}
-  setTimeout(()=>addMsg('notice',['박서연','죄송합니다.. 방을 착각했어요']),2000)},2000)}
+ setTimeout(()=>{addMsg('notice',['박서연','떠여니눈 띠드버거가 먹구시포용ㅇ']);const i=r.m.length-1;
+  setTimeout(()=>{r.m[i][1]='삭제된 메시지입니다.';
+   if(cur==='notice'){const e=document.querySelector(`#cbody .m[data-i="${i}"] .bub`);if(e){e.textContent=r.m[i][1];e.classList.add('del')}}
+   setTimeout(()=>addMsg('notice',['박서연','죄송합니다.. 방을 착각했어요']),900)},1000)},350)}
 function closeChat(){
  $('chat').classList.remove('open');cur=null;render();
  if(!dot&&['chae','dept','team'].every(k=>read.has(k)))setTimeout(arrive,1300);
@@ -274,26 +286,23 @@ $('ctitle').onclick=()=>{if(cur!=='dot')return;taps++;clearTimeout(tt);tt=setTim
 const LN=[
  {ic:'msgr',app:'메신저',t:'새 메시지',p:'알림 내용 숨김',go:'chae'},
  {ic:'msgr',app:'메신저',t:'새 메시지',p:'알림 내용 숨김',go:'dept'},
- {ic:'ad',app:'편의점 앱',t:'광고',p:'알림 내용 숨김',em:'🏪'},
- {ic:'cl',app:'캘린더',t:'수강 정정 마감',p:'금요일 오후 6:00',em:'🗓️',go:'@cal'},
- {ic:'msgr',app:'메신저',t:'새 메시지',p:'알림 내용 숨김',go:'team'},
- {ic:'msgr',app:'메신저',t:'새 메시지',p:'알림 내용 숨김',go:'mom'},
- {ic:'msgr',app:'메신저',t:'새 메시지',p:'알림 내용 숨김',go:'friend'},
- {ic:'sc',app:'학교 포털',t:'새 공지 1건',p:'알림 내용 숨김',em:'🏫'}
+ {ic:'ad',app:'편의점 앱',t:'광고',p:'알림 내용 숨김',em:'🏪'}
 ];
 function unlock(){P.classList.add('unl');$('lock').classList.add('gone')}
 function lockNotif(n,q){
  const d=document.createElement('div');d.className='notif glass';
  d.innerHTML=`<div class="ico ${n.ic}">${n.em||'<svg><use href="#bub"/></svg>'}</div><div class="t"><div class="r"><span>${n.app}</span><span>지금</span></div><b>${n.t}</b><p>${n.p}</p></div>`;
- d.onclick=e=>{e.stopPropagation();unlock();
+ d.onclick=e=>{e.stopPropagation();if(held)return;unlock();
   if(n.go==='@cal')show('cal');else if(n.go){show('list');openRoom(n.go)}};
  const l=$('nlist');l.insertBefore(d,l.firstChild);l.scrollTop=0;if(!q)buzz()}
-let ni=0;
-function nextLN(){if(ni>=LN.length||$('lock').classList.contains('gone'))return;lockNotif(LN[ni++])}
-function stackNextMessages(){if($('lock').classList.contains('gone'))return;const end=Math.min(ni+3,LN.length);let count=0;const add=()=>{if(ni>=end||$('lock').classList.contains('gone'))return;lockNotif(LN[ni++]);count++;if(count<3)setTimeout(add,420)};add()}
-setTimeout(()=>{for(let i=0;i<4;i++)lockNotif(LN[ni++],true);buzz()},700);
-(()=>{const l=$('lock');let y0=null;l.addEventListener('pointerdown',e=>y0=e.clientY);
- l.addEventListener('pointerup',e=>{if(y0===null)return;const dy=y0-e.clientY;y0=null;if(dy>60)unlock();else if(Math.abs(dy)<12&&!e.target.closest('.notif'))stackNextMessages()})})();
+let ni=0,holdTimer=null,held=false;
+function nextLN(){if(ni>=3||$('lock').classList.contains('gone'))return;lockNotif(LN[ni++])}
+function startHold(){held=false;clearTimeout(holdTimer);holdTimer=setTimeout(()=>{held=true;unlock()},520)}
+function stopHold(){clearTimeout(holdTimer)}
+setTimeout(()=>{nextLN();setTimeout(nextLN,520);setTimeout(nextLN,1040);buzz()},500);
+(()=>{const l=$('lock');let y0=null;l.addEventListener('pointerdown',e=>{y0=e.clientY;startHold()});
+ l.addEventListener('pointerup',e=>{stopHold();if(y0===null)return;const dy=y0-e.clientY;y0=null;if(held)return;if(dy>60)unlock();else if(Math.abs(dy)<12&&!e.target.closest('.notif'))nextLN()});
+ l.addEventListener('pointercancel',()=>{stopHold();y0=null})})();
 addEventListener('pointerdown',()=>{try{navigator.vibrate&&navigator.vibrate(1)}catch(e){}},{once:true});
 
 /* phone */
@@ -324,7 +333,15 @@ function cal(){const M=MS[mi],f=new Date(2026,M-1,1).getDay(),n=new Date(2026,M,
  $('ct').textContent=`202X년 ${M}월`;let h='일월화수목금토'.split('').map(x=>`<div class="w">${x}</div>`).join('');
  for(let i=0;i<f;i++)h+='<div></div>';
  for(let d=1;d<=n;d++){const ev=E[M+'-'+d]||[];h+=`<div class="d ${(f+d-1)%7===0?'sun':''} ${selD===d?'sel':''}" data-d="${d}">${d}${ev.slice(0,2).map(x=>`<div class="ev">${x}</div>`).join('')}${ev.length>2?`<div class="ev">+${ev.length-2}</div>`:''}</div>`}
- $('cg').innerHTML=h;document.querySelectorAll('.cg .d').forEach(e=>e.onclick=()=>{selD=+e.dataset.d;cal();sheet()});sheet()}
+ $('cg').innerHTML=h;homeCal();document.querySelectorAll('.cg .d').forEach(e=>e.onclick=()=>{selD=+e.dataset.d;cal();sheet()});sheet()}
+function homeCal(){
+ const M=MS[mi],f=new Date(2026,M-1,1).getDay(),n=new Date(2026,M,0).getDate();
+ $('hcal-title').textContent=`202X년 ${M}월`;
+ let h='일월화수목금토'.split('').map((x,i)=>`<span style="color:${i===0?'#d4566a':''}">${x}</span>`).join('');
+ for(let i=0;i<f;i++)h+='<i class="blank">0</i>';
+ for(let d=1;d<=n;d++)h+=`<i class="${(f+d-1)%7===0?'sun':''} ${selD===d?'today':''}">${d}</i>`;
+ $('hcal-grid').innerHTML=h;
+}
 function sheet(){const s=$('sheet');if(!selD){s.style.display='none';return}const M=MS[mi],k=M+'-'+selD,ev=E[k]||[];s.style.display='block';
  s.innerHTML=`<b>${M}월 ${selD}일</b>${ev.map((x,i)=>`<div class="it">${x}<span data-i="${i}">삭제</span></div>`).join('')||'<div class="it" style="color:#8a94a6">일정 없음</div>'}<div class="add"><input id="ei" placeholder="일정 추가" maxlength="20"><button id="eb">추가</button></div>`;
  s.querySelectorAll('.it span').forEach(e=>e.onclick=()=>{E[k].splice(+e.dataset.i,1);save();cal()});
