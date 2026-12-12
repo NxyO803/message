@@ -306,7 +306,7 @@ function sysNote(t,ms,quiet){const b=$('sysbar');b.textContent=t;b.classList.add
 /* 진행 단계: 0 설채이 → 1 학번 공지방 → 2 교양 팀플 3조 → 3 캘린더 일정 등록 → 4 자유 */
 const ALLOW=[['chae'],['chae','dept'],['chae','dept','team'],['team']];
 const roomOk=k=>phase>=4||k==='ad'||k==='mom'||(phase===3&&guideShown&&k!=='friend')||ALLOW[phase].includes(k);
-function guideMsg(){return phase===0?'먼저 ‘설채이’ 메시지부터 읽어보자.':phase===1?'‘노태하?’ 어디서 들어 봤는데.\n‘학번 공지방’을 읽어보면 알 수 있을까?':phase===2?(teamOn?'팀플 채팅방이 만들어 졌어. 확인해 보자.':'잠깐, 곧 새 메시지가 올 것 같아.'):ttOpened?CAL_GUIDE:GUIDE}
+function guideMsg(){return phase===0?'먼저 ‘설채이’ 메시지부터 읽어보자.':phase===1?'노태하? 어디서 들어 봤는데.\n‘학번 공지방’을 읽어보면 알 수 있을까?':phase===2?(teamOn?'팀플 채팅방이 만들어 졌어. 확인해 보자.':'잠깐, 곧 새 메시지가 올 것 같아.'):ttOpened?CAL_GUIDE:GUIDE}
 const $=id=>document.getElementById(id),P=$('phone');
 const un=k=>read.has(k)?0:(R[k].ur??R[k].m.length);
 const total=()=>Object.keys(R).reduce((a,k)=>a+((k!=='dot'||dot)?un(k):0),0);
