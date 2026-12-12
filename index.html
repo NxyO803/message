@@ -92,6 +92,7 @@ svg{display:block}
 .rooms.snap{transition:transform .45s cubic-bezier(.2,.9,.25,1)}
 .row{display:flex;align-items:center;gap:12px;padding:10px 16px;cursor:pointer;animation:fade .4s}
 .row:active{background:rgba(111,147,196,.12)}
+.av img.avimg{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
 .av{width:50px;height:50px;border-radius:19px;display:grid;place-items:center;font-size:24px;flex:none}
 .rt{flex:1;min-width:0}.rn{display:flex;gap:6px;align-items:baseline}
 .rn b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rn small{color:#8a94a6;font-size:12.5px}
@@ -245,7 +246,7 @@ svg{display:block}
 
 <script>
 const R={
- chae:{n:'설채이',e:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="38" height="38"><path d="M4.500 14.500 15 21.500v5L4.500 33.500Q2 24 4.500 14.500Z" fill="#fff" stroke="#e0507a" stroke-width="1.500" stroke-linejoin="round"/><path d="M43.500 14.500 33 21.500v5l10.500 7Q46 24 43.500 14.500Z" fill="#fff" stroke="#e0507a" stroke-width="1.500" stroke-linejoin="round"/><circle cx="24" cy="24" r="11.500" fill="#ff6b94" stroke="#d93d69" stroke-width="1.500"/><path d="M15 19.500Q24 13.500 33 19.500M13.800 25.500Q24 19.500 34.200 25.500M17 31Q24 26.500 31 31" stroke="#fff" stroke-width="2.200" fill="none" stroke-linecap="round" opacity=".9"/><ellipse cx="19" cy="18.500" rx="3.200" ry="1.800" fill="#fff" opacity=".55" transform="rotate(-35 19 18.500)"/></svg>',bg:'#f7c7d4',t:'오후 4:08',g:0,m:[['채이','속보 속보!!'],['채이','아니 글쎄 폰 뒤에 끼워 다니는 증사 밴드부 노태하 라던뎅!?'],['채이','이거 실화야?'],['채이','알고 있었어용?!?!?']]},
+ chae:{n:'설채이',e:'<img class="avimg" src="chae.png" alt="설채이">',bg:'#f7c7d4',t:'오후 4:08',g:0,m:[['채이','속보 속보!!'],['채이','아니 글쎄 폰 뒤에 끼워 다니는 증사 밴드부 노태하 라던뎅!?'],['채이','이거 실화야?'],['채이','알고 있었어용?!?!?']]},
  dept:{n:'2x학번 공지방',e:'🎓',bg:'#bcd1ea',t:'오후 4:07',g:1,cnt:87,m:[['김민재','노태하 증사 들고 다니는 애 우리 과라며?'],['박서연','노태하? 밴드부 동아리?'],['김민재','ㅇㅇ 맞음'],['한도윤','남자냐? 관심없다ㅋㅋ '],['박서연','설채이가 누군지 아는거 아냐?'],['설채이','글쎄~ 알아도 안 알려줄래 ㅎ']]},
  notice:{n:'XX학과 공지방',e:'📢',bg:'#f2d98f',t:'오후 3:45',g:1,cnt:112,m:[['학생회','[공지] 2학기 수강신청 정정 기간은 이번 주 금요일 18시까지입니다.'],['학생회','[공지] 개강총회 사진은 학과 SNS 게시글에서 확인해 주세요.']]},
  team:{n:'교양 팀플 3조',e:'📚',bg:'#c7e3cf',t:'오후 4:00',g:1,cnt:5,rs:'.',noReset:1,m:[],init:[['이지훈','안녕하세요 3조 조장입니다! 발표자 정해야 하는데 혹시 하실 분?','','',3],['.','발표는 제가 할게요.','','',2]],
