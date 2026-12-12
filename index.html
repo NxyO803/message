@@ -113,6 +113,11 @@ svg{display:block}
 .ibar.no{animation:nope .3s}@keyframes nope{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 
 /* toast */
+.bgmask{position:absolute;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(20,26,40,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .3s,visibility 0s}
+.bgmask.off{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility 0s .3s}
+.bgbox{width:78%;padding:26px 22px 20px;border-radius:26px;background:rgba(255,255,255,.94);text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.bgt{font-size:18px;font-weight:800;color:#263247}.bgs{margin-top:8px;font-size:13px;color:#6b7587;line-height:1.5}
+.bgbtns{display:flex;gap:10px;margin-top:20px}.bgbtns button{flex:1;padding:13px 0;border-radius:16px;font-size:16px;font-weight:800;background:#edf1f6;color:#46556d}.bgbtns #bgyes{background:var(--blue);color:#fff}
 .sysbar{position:absolute;z-index:70;left:50%;top:58px;transform:translate(-50%,-24px);max-width:84%;padding:9px 18px;border-radius:999px;background:rgba(24,28,40,.9);color:#fff;font-size:13.5px;font-weight:600;white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility 0s .45s}
 .sysbar.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}
 .toast{position:absolute;z-index:60;left:10px;right:10px;top:56px;opacity:0;visibility:hidden;transform:translateY(-30px);transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility 0s .5s}
@@ -209,6 +214,8 @@ svg{display:block}
     <div class="ctl"><button id="pr">⏮</button><button class="pbtn" id="pp">▶</button><button id="nt">⏭</button></div>
     <div class="tl glass" id="tl"></div>
   </div>
+
+  <div class="bgmask" id="bgmask"><div class="bgbox"><div class="bgt">🎵 BGM을 재생하시겠습니까?</div><div class="bgs">언제든 음악 재생바의 ▶ 버튼으로 켜고 끌 수 있어요.</div><div class="bgbtns"><button id="bgyes">예</button><button id="bgno">아니요</button></div></div></div>
 
   <div class="sysbar" id="sysbar"></div>
 
@@ -385,12 +392,27 @@ function mus(){const t=T[ti];$('stl').textContent=t[0];$('sar').textContent=t[1]
  $('pp').textContent=$('mp').textContent=pl?'❚❚':'▶';
  $('tl').innerHTML=T.map((x,i)=>`<div class="tr ${i===ti?'on':''}" data-i="${i}"><span>${x[0]}</span><span>${fm(x[2])}</span></div>`).join('');
  document.querySelectorAll('.tr').forEach(e=>e.onclick=()=>{ti=+e.dataset.i;pos=0;play(true)})}
-function play(v){pl=v;clearInterval(pt);if(pl)pt=setInterval(()=>{pos++;if(pos>=T[ti][2]){ti=(ti+1)%T.length;pos=0}mus()},1000);mus()}
+/* 실제 음악: music/1.mp3, music/2.mp3, music/3.mp3 (곡 순서대로). 파일이 없으면 소리 없이 재생바만 움직임 */
+const AUDIO=new Audio();AUDIO.preload='metadata';let aok=true,asrc='';
+AUDIO.addEventListener('error',()=>{aok=false});
+AUDIO.addEventListener('loadedmetadata',()=>{if(isFinite(AUDIO.duration)&&AUDIO.duration>0){T[ti][2]=Math.round(AUDIO.duration);mus()}});
+AUDIO.addEventListener('ended',()=>{ti=(ti+1)%T.length;pos=0;play(true)});
+function useTrack(){const s='music/'+(ti+1)+'.mp3';if(asrc!==s){asrc=s;aok=true;AUDIO.src=s}}
+function tick(){
+ if(aok&&!AUDIO.paused)pos=AUDIO.currentTime;
+ else{pos+=.25;if(pos>=T[ti][2]){ti=(ti+1)%T.length;pos=0;useTrack();if(aok)AUDIO.play().catch(()=>{aok=false})}}
+ mus()}
+function play(v){pl=v;clearInterval(pt);
+ if(pl){useTrack();if(aok)AUDIO.play().catch(()=>{aok=false});pt=setInterval(tick,250)}
+ else AUDIO.pause();
+ mus()}
 const tog=()=>play(!pl);$('pp').onclick=tog;$('mp').onclick=tog;
-$('nt').onclick=()=>{ti=(ti+1)%T.length;pos=0;mus()};$('pr').onclick=()=>{ti=(ti+T.length-1)%T.length;pos=0;mus()};
-$('prog').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();pos=Math.floor((e.clientX-r.left)/r.width*T[ti][2]);mus()};
+$('nt').onclick=()=>{ti=(ti+1)%T.length;pos=0;pl?play(true):mus()};$('pr').onclick=()=>{ti=(ti+T.length-1)%T.length;pos=0;pl?play(true):mus()};
+$('prog').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();pos=Math.floor((e.clientX-r.left)/r.width*T[ti][2]);if(aok&&asrc&&AUDIO.readyState>0)AUDIO.currentTime=pos;mus()};
 $('mtl').onclick=$('oa').onclick=()=>show('music');mus();
 
+$('bgyes').onclick=()=>{$('bgmask').classList.add('off');play(true)};
+$('bgno').onclick=()=>{$('bgmask').classList.add('off')};
 function fit(){P.style.setProperty('--s',Math.min(innerWidth/433,innerHeight/892,1))}
 addEventListener('resize',fit);fit();badges();
 purgeJb();
