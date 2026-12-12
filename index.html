@@ -64,7 +64,7 @@ svg{display:block}
 .wg .d{border-top:1px solid rgba(52,68,93,.12);padding:3px 2px;font-size:13px;text-align:center;overflow:hidden}.wg .d.sun{color:#d4566a}
 .mini .art{width:46px;height:46px;border-radius:13px;background:linear-gradient(145deg,#c9d9ed,#f3dfe4);display:grid;place-items:center;font-size:24px;cursor:pointer}
 .mini .mt{flex:1;min-width:0}.mini b{font-size:15px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
-.mini .bar{margin-top:5px}.mtm{display:flex;justify-content:space-between;margin-top:3px;font-size:10px;line-height:12px;color:#5c687b;font-variant-numeric:tabular-nums}
+.mini .bar{margin-top:5px}#tbody .row{cursor:default}.mtm{display:flex;justify-content:space-between;margin-top:3px;font-size:10px;line-height:12px;color:#5c687b;font-variant-numeric:tabular-nums}
 .bar{height:4px;border-radius:2px;background:rgba(52,68,93,.2);margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--navy)}
 .pbtn{width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);justify-items:center}
@@ -258,7 +258,7 @@ function render(){
  const ks=(dot?['dot']:[]).concat(order);
  $('rooms').innerHTML=ks.map(k=>{const r=R[k],u=un(k),l=r.m[r.m.length-1];
   return `<div class="row ${k==='dot'?'dotrow':''}" data-k="${k}"><div class="av" style="background:${r.bg}">${r.e}</div><div class="rt"><div class="rn"><b>${r.n}</b>${r.cnt?`<small>${r.cnt}</small>`:''}</div><div class="rp">${l[1]}</div></div><div class="rm"><span>${r.t}</span>${u?`<span class="badge">${u}</span>`:''}</div></div>`}).join('');
- document.querySelectorAll('.row').forEach(e=>e.onclick=()=>openRoom(e.dataset.k));badges();
+ $('rooms').querySelectorAll('.row').forEach(e=>e.onclick=()=>openRoom(e.dataset.k));badges();
 }
 function bubble(k,x,i){if(x[2]==='sys')return `<div class="day" data-i="${i}" style="align-self:center;margin:10px auto">${x[1]}</div>`;
 const r=R[k],me=x[2]==='me',pv=r.m[i-1];const cont=!me&&pv&&pv[0]===x[0]&&pv[2]!=='me';
