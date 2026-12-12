@@ -218,13 +218,13 @@ svg{display:block}
     <div class="tl glass" id="tl"></div>
   </div>
 
-  <div class="bgmask" id="bgmask"><div class="bgbox"><div class="bgt">🎵 BGM을 재생하시겠습니까?</div><div class="bgs">언제든 음악 재생바의 ▶ 버튼으로 켜고 끌 수 있어요.</div><div class="bgbtns"><button id="bgyes">예</button><button id="bgno">아니요</button></div></div></div>
+  <div class="bgmask" id="bgmask"><div class="bgbox"><div class="bgt">🎵 BGM을 재생하시겠습니까?</div><div class="bgs">언제든 음악 재생바의 버튼으로 재생 할 수 있어요!</div><div class="bgbtns"><button id="bgyes">예</button><button id="bgno">아니요</button></div></div></div>
 
   <div class="sysbar" id="sysbar"></div>
 
   <div class="toast" id="toast"><div class="notif glass" id="tb"><div class="ico msgr"><svg><use href="#bub"/></svg></div><div class="t"><div class="r"><span>메신저</span><span>지금</span></div><b id="tn"></b><p id="tp"></p></div></div></div>
 
-  <div class="lock" id="lock"><div class="lshade"></div><div class="ldate">9월 2일 수요일</div><div class="lclock">4:09</div>
+  <div class="lock" id="lock"><div class="lshade"></div><div class="ldate">9월 3일 목요일</div><div class="lclock">4:09</div>
     <div class="nlist" id="nlist"></div>
     <div class="lhint">화면을 터치해 열기</div></div>
   <div class="indicator" id="ind"><i></i></div>
@@ -388,7 +388,7 @@ $('wpv').onclick=e=>{e.stopPropagation();mi=(mi+2)%3;selD=null;cal()};$('wnx').o
 $('pv').onclick=()=>{mi=(mi+2)%3;selD=null;cal()};$('nx').onclick=()=>{mi=(mi+1)%3;selD=null;cal()};cal();
 
 /* music */
-const T=[['우연이라는 이름의 빌미','연습 녹음 · 1',178],['달콤한 거짓말의 온도','연습 녹음 · 2',174],['가면 뒤의 온도 차','연습 녹음 · 3',182],['어긋난 시나리오','연습 녹음 · 4',169],['새벽을 건너는 진심','연습 녹음 · 5',149]];
+const T=[['우연이라는 이름의 빌미','NxyO803 · 노태하_대학생 ver.',178],['달콤한 거짓말의 온도','NxyO803 · 노태하_대학생 ver.',174],['가면 뒤의 온도 차','NxyO803 · 노태하_대학생 ver.',182],['어긋난 시나리오','NxyO803 · 노태하_대학생 ver.',169],['새벽을 건너는 진심','NxyO803 · 노태하_대학생 ver.',149]];
 /* 커버: music/cover1.jpg ~ cover5.jpg(곡별) → 없으면 music/cover.jpg(공통) → 없으면 이모지. jpg·jpeg·png·webp 가능(소문자 확장자) */
 const CV={};let cvTi=-1;
 function findCover(i,cb){if(i in CV){cb(CV[i]);return}
