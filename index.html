@@ -111,7 +111,7 @@ svg{display:block}
 .bt{align-self:flex-end;font-size:11px;color:#51627d;white-space:nowrap}
 .uc{display:block;font-weight:800;font-size:11.5px;line-height:1.15;color:#e6a800;margin-bottom:1px}.m.me .bt{text-align:right}
 .bub.del{background:rgba(255,255,255,.55);color:#7a8599;font-style:italic}
-.m.solo .av{display:none}.m.cont{margin-top:-4px}.m.cont .av{visibility:hidden}.m.cont .who{display:none}
+.m.cont{margin-top:-4px}.m.cont .av{visibility:hidden}.m.cont .who{display:none}
 .m.me{flex-direction:row-reverse}.m.me .av,.m.me .who{display:none}.m.me .bub{background:#ffe27a;border-radius:16px 4px 16px 16px}
 .chips{padding:8px 12px 130px;display:flex;flex-direction:column;gap:8px;background:rgba(255,255,255,.35)}
 .chips:empty{display:none}
@@ -159,6 +159,10 @@ svg{display:block}
 #memo{background:#f6f1df}
 .note{margin:0 16px 10px;padding:14px 16px;border-radius:18px;background:#fffbea;box-shadow:0 1px 4px rgba(120,100,50,.1);cursor:pointer}
 .note b{font-size:16px;display:block}.note p{margin:4px 0 0;font-size:13.5px;color:#8a7d5a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nimg{display:block;width:100%;margin-top:14px;border-radius:12px;cursor:zoom-in}.nimg.ph{padding:48px 0;text-align:center;background:#f1ead0;color:#8a7d5a;font-size:14px;cursor:default}
+.imgv{position:absolute;inset:0;z-index:70;background:rgba(10,10,12,.94);display:none;overflow:hidden;touch-action:none;align-items:center;justify-content:center}.imgv.on{display:flex}
+.imgv img{max-width:100%;max-height:100%;transform-origin:center;user-select:none;-webkit-user-drag:none;will-change:transform}
+.imgvx{position:absolute;top:54px;right:16px;z-index:2;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:18px;line-height:34px;cursor:pointer}
 .ndet{display:none;margin:0 16px;padding:18px;border-radius:18px;background:#fffbea;white-space:pre-wrap;font-size:16px;line-height:1.7;box-shadow:0 1px 4px rgba(120,100,50,.1)}
 
 /* music */
@@ -238,6 +242,7 @@ svg{display:block}
 
   <div class="toast" id="toast"><div class="notif glass" id="tb"><div class="ico msgr"><svg><use href="#bub"/></svg></div><div class="t"><div class="r"><span>메신저</span><span>지금</span></div><b id="tn"></b><p id="tp"></p></div></div></div>
 
+  <div class="imgv" id="imgv"><button class="imgvx" id="imgvx">✕</button><img id="imgvi" alt="시간표"></div>
   <div class="lock" id="lock"><div class="lshade"></div><div class="ldate">9월 3일 목요일</div><div class="lclock" id="lclk">4:09</div>
     <div class="nlist" id="nlist"></div>
     <div class="lhint">화면을 터치해 열기</div></div>
@@ -251,11 +256,11 @@ document.addEventListener('error',ev=>{const t=ev.target;if(t&&t.classList&&t.cl
 const R={
  chae:{n:'설채이',e:'<img class="avimg" src="chae.png" alt="설채이">',bg:'#f7c7d4',t:'오후 4:08',g:0,m:[['채이','속보 속보!!'],['채이','아니 글쎄 폰 뒤에 끼워 다니는 증사 밴드부 노태하 라던뎅!?'],['채이','이거 실화야?'],['채이','알고 있었어용?!?!?']]},
  dept:{n:'XX학과 2x학번 공지방',e:'🎓',bg:'#bcd1ea',t:'오후 4:07',g:1,cnt:87,m:[['김민재','노태하 증사 들고 다니는 애 우리 과라며?'],['박서연','노태하? 밴드부 동아리?'],['김민재','ㅇㅇ 맞음'],['한도윤','남자냐? 관심없다ㅋㅋ '],['박서연','그게 누군데? 이런거 채이가 잘 알 잖아'],['설채이','글쎄~ 알아도 안 알려줄래 ㅎ']]},
- notice:{n:'XX학과 공지방',e:'📢',bg:'#f2d98f',t:'오후 3:45',g:1,cnt:112,m:[['학생회','[공지] 2학기 수강신청 정정 기간은 이번 주 금요일 18시까지입니다.'],['학생회','[공지] 개강총회 사진은 학과 SNS 게시글에서 확인해 주세요.']]},
+ notice:{n:'XX학과 공지방',e:'📢',bg:'#f2d98f',t:'오후 3:45',g:1,cnt:112,m:[['학생회','[공지] 2학기 수강신청·등록·수강취소 기간 꼭 확인해 주세요.'],['학생회','[공지] 개강총회 사진은 학과 SNS 게시글에서 확인해 주세요.']]},
  team:{n:'교양 팀플 3조',e:'📚',bg:'#c7e3cf',t:'오후 4:00',g:1,cnt:5,rs:'.',noReset:1,m:[],init:[['이지훈','안녕하세요 3조 조장입니다! 발표자 정해야 하는데 혹시 하실 분?','','',3],['.','발표는 제가 할게요.','','',2]],
   hold:[['.','자기가 PPT 하면 빨리 끝나겠네요','','',3],['한도윤','엄','','',2],['이지훈','아 예?','','',2],['.','아 죄송해요 ㅎㅎ 잘못 보냈네요','','',1]],
   s:[[['PPT는 제가 만들게요','그럼 저희 수업 전에 한번 모일까요?']],[['네 그러죠','다음주 수업 전날에 한 번 모이죠']]],
-  done(){phase=3;backLock=true;feedFriend(0,()=>setTimeout(()=>{guideShown=true;sysNote(GUIDE,2000);setTimeout(()=>{backLock=false},2050)},3300))}},
+  done(){phase=3;backLock=true;feedFriend(0,()=>setTimeout(()=>{guideShown=true;sysNote(GUIDE,2000,true);setTimeout(()=>{backLock=false},2050)},3300))}},
  ad:{n:'XX대학교 알리미',e:'🏷️',bg:'#e3e6ec',t:'오전 11:30',g:0,m:[['광고','(광고) 초코우유 1+1 학생회관 편의점 이번 주 한정'],['광고','(광고) 교내 카페 신메뉴 오픈! 수요일 한정 디저트']]},
  mom:{n:'엄마',e:'🌷',bg:'#f8d4c4',t:'오전 9:02',g:0,m:[['엄마','밥은 먹고 다니니','','오전 8:51'],['엄마','학교는 어때.','','오전 8:51'],['나','잘 먹고 다녀, 걱정 마','me','오전 8:58'],['엄마','그래 그래. 용돈 부족하면 말해.','','오전 9:00'],['나','사랑해 엄마','me','오전 9:01'],['엄마','엄마도. 우리 딸 사랑해','','오전 9:02']]},
  friend:{n:'지수',e:'<img class="avimg" src="jisu.png" alt="지수" data-fb="🧸">',bg:'#e7d3ef',t:'',g:0,n0:2,gen:0,m:[],init:[['지수','야 2학기 조졌다 벌써ㅠㅠ 과제 개빡세 진짜루'],['지수','너 요즘 연락이 뜸하다? 설마 연애함?? ㅋㅋ']],
@@ -266,7 +271,7 @@ const R={
 [['dept',[14,16,19,23,27,31]],['notice',[48,52]]].forEach(([k,a])=>R[k].m.forEach((x,i)=>{x[2]='';x[3]='';x[4]=a[i]}));
 R.dept.later=R.dept.m.splice(3);
 const order=['chae','dept','notice','ad','mom'];
-const read=new Set(['ad','mom']);let dot=false,cur=null,taps=0,tt=null,tT=null,step={team:0,friend:0};let phase=0,teamOn=false,teamReady=false,friendOn=false;const GUIDE='시간표가 어떻게 됐더라?\n어딘가 기록해 두었을 텐데.',CAL_GUIDE='캘린더에 일정을 추가하자.';let ttOpened=false,calHit=false,backLock=false,guideShown=false;let sysT=null;
+const read=new Set(['ad','mom']);let dot=false,cur=null,taps=0,tt=null,tT=null,step={team:0,friend:0,dot:0};let phase=0,teamOn=false,teamReady=false,friendOn=false;const GUIDE='시간표가 어떻게 됐더라?\n어딘가 기록해 두었을 텐데.',CAL_GUIDE='캘린더에 일정을 추가하자.';let ttOpened=false,calHit=false,backLock=false,guideShown=false;let sysT=null;
 function shake(){P.classList.remove('buzz','shake');void P.offsetWidth;P.classList.add('shake');try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}}
 function sysNote(t,ms,quiet){const b=$('sysbar');b.textContent=t;b.classList.add('on');if(!quiet)shake();clearTimeout(sysT);sysT=setTimeout(()=>b.classList.remove('on'),ms||1200)}
 /* 진행 단계: 0 설채이 → 1 학번 공지방 → 2 교양 팀플 3조 → 3 캘린더 일정 등록 → 4 자유 */
@@ -285,9 +290,9 @@ function render(){
  $('rooms').querySelectorAll('.row').forEach(e=>e.onclick=()=>openRoom(e.dataset.k));badges();
 }
 function bubble(k,x,i){if(x[2]==='sys')return `<div class="day" data-i="${i}" style="align-self:center;margin:10px auto">${x[1]}</div>`;
-const r=R[k],me=x[2]==='me',pv=r.m[i-1];const cont=!me&&pv&&pv[0]===x[0]&&pv[2]!=='me';
- return `<div class="m ${me?'me':''} ${r.g?'':'solo'} ${cont?'cont':''}" data-i="${i}" style="animation-delay:${me?0:i*.06}s"><div class="av" style="background:${k==='dot'?r.bg:'#fff'}">${k==='dot'?r.e:'🙂'}</div><div><div class="who">${x[0]}</div><div class="bub ${x[1]==='삭제된 메시지입니다.'?'del':''}">${x[1]}</div></div><div class="bt">${x[4]?`<span class="uc">${x[4]}</span>`:''}${x[3]||'오후 4:09'}</div></div>`}
-const KW={team:[['PPT'],['네']],mom:[['먹었어','걱정','바빠'],['사랑해','끊을게']],friend:[['연애','비밀','과제'],['나중에','진짜','연락']]};
+const r=R[k],me=x[2]==='me',pv=r.m[i-1];let ic='🙂',bg='#fff';const sd=x[0];if(k==='dot'){ic=r.e;bg=r.bg}else if(sd==='채이'||sd==='설채이'){ic=R.chae.e;bg=R.chae.bg}else if(sd==='지수'){ic=R.friend.e;bg=R.friend.bg}else if(!r.g){ic=r.e;bg=r.bg}const cont=!me&&pv&&pv[0]===x[0]&&pv[2]!=='me';
+ return `<div class="m ${me?'me':''} ${r.g?'':'solo'} ${cont?'cont':''}" data-i="${i}" style="animation-delay:${me?0:i*.06}s"><div class="av" style="background:${bg}">${ic}</div><div><div class="who">${x[0]}</div><div class="bub ${x[1]==='삭제된 메시지입니다.'?'del':''}">${x[1]}</div></div><div class="bt">${x[4]?`<span class="uc">${x[4]}</span>`:''}${x[3]||'오후 4:09'}</div></div>`}
+const KW={team:[['PPT'],['네']],mom:[['먹었어','걱정','바빠'],['사랑해','끊을게']],friend:[['연애','비밀','과제'],['나중에','진짜','연락']],dot:[['누구','자기']]};
 function chips(k){const s=R[k].s,i=step[k],c=$('chips');$('reset').style.display=(s&&!s[i]&&!R[k].noReset)?'grid':'none';
  if(!(s&&s[i])||(k==='team'&&!teamReady)){c.innerHTML='';return}
  const w=KW[k][i];
@@ -298,11 +303,12 @@ function chips(k){const s=R[k].s,i=step[k],c=$('chips');$('reset').style.display
  const cb=$('cbody');cb.scrollTop=cb.scrollHeight}
 function push(k,x){R[k].m.push(x);const c=$('cbody');c.insertAdjacentHTML('beforeend',bubble(k,x,R[k].m.length-1));c.scrollTop=c.scrollHeight}
 function dropU(k,n){const m=R[k].m;for(let j=m.length-1;j>=0;j--){if(m[j][2]==='me'&&m[j][4]){m[j][4]=n;const e=cur===k&&document.querySelector(`#cbody .m[data-i="${j}"] .uc`);if(e)e.textContent=n;break}}}
-function send(k,j){const o=R[k].s[step[k]][j],g=R[k].gen;$('chips').innerHTML='';R[k].t=nowStr();push(k,stampM(k==='team'?['나',o[0],'me','',4]:['나',o[0],'me']));step[k]++;
- setTimeout(()=>{if(R[k].gen!==g)return;const x=stampM(k==='team'?[R[k].rs||R[k].n,o[1],'','',2]:[R[k].rs||R[k].n,o[1]]);if(k==='team')dropU(k,2);
-  if(cur===k){push(k,x);chips(k);buzz()}
-  else{R[k].m.push(x);read.delete(k);badges();if($('list').classList.contains('open'))render();toast(R[k].n,o[1],k)}
-  if(R[k].done&&step[k]>=R[k].s.length)R[k].done()},1100)}
+function send(k,j){const o=R[k].s[step[k]][j],g=R[k].gen,rl=[].concat(o[1]);$('chips').innerHTML='';R[k].t=nowStr();push(k,stampM(k==='team'?['나',o[0],'me','',4]:['나',o[0],'me']));step[k]++;
+ const rep=i=>{if(R[k].gen!==g)return;const last=i>=rl.length-1,x=stampM(k==='team'?[R[k].rs||R[k].n,rl[i],'','',2]:[R[k].rs||R[k].n,rl[i]]);if(k==='team')dropU(k,2);
+  if(cur===k){push(k,x);if(last)chips(k);buzz()}
+  else{R[k].m.push(x);read.delete(k);R[k].t=nowStr();badges();if($('list').classList.contains('open'))render();toast(R[k].n,rl[i],k)}
+  if(!last)setTimeout(()=>rep(i+1),1000);else if(R[k].done&&step[k]>=R[k].s.length)R[k].done()};
+ setTimeout(()=>rep(0),1100)}
 function openRoom(k){
  if(!roomOk(k)){sysNote(guideMsg());return}
  const wasUn=un(k)>0;clearTimeout(guideT);
@@ -311,7 +317,7 @@ function openRoom(k){
  cur=k;read.add(k);delete R[k].ur;const r=R[k];hideToast();taps=0;
  $('ctitle').textContent=r.n;$('csub').textContent=r.cnt?`${r.cnt}명`:'';
  $('cbody').innerHTML='<div class="day">오늘</div>'+r.m.map((x,i)=>bubble(k,x,i)).join('');
- $('cbody').querySelectorAll('.m,.day').forEach(e=>e.style.animation='none');$('cbody').scrollTop=$('cbody').scrollHeight;chips(k);$('chat').classList.add('open');badges();if(phase===3&&guideShown){if(k==='notice'&&!noticeDone){}else if(wasUn)guideT=setTimeout(()=>showGuide(k),1500);else showGuide(k)}if(k==='notice')runNotice();if(k==='dot')runDot();if(k==='dept')runDept();
+ $('cbody').querySelectorAll('.m,.day').forEach(e=>e.style.animation='none');$('cbody').scrollTop=$('cbody').scrollHeight;chips(k);$('chat').classList.add('open');badges();if(phase===3&&guideShown){if(k==='notice'&&!noticeDone){}else if(wasUn)guideT=setTimeout(()=>showGuide(k),1500);else showGuide(k,true,true)}if(k==='notice')runNotice();if(k==='dot')runDot();if(k==='dept')runDept();if(k==='team'&&holdFin)armJagi();
 }
 let deptRun=false;
 function runDept(){if(deptRun)return;deptRun=true;const r=R.dept;
@@ -326,16 +332,16 @@ function runDot(){if(dotRun)return;dotRun=true;setTimeout(()=>{const x=stampM(['
  dotSecond=true;
  if(cur==='dot')push('dot',x);else{R.dot.m.push(x);read.delete('dot');badges();if($('list').classList.contains('open'))render()}},1500)}
 let noticeRun=false,noticeDone=false,guideT=null;
-function showGuide(k){if(cur===k&&phase===3&&guideShown)sysNote(guideMsg(),2000)}
+function showGuide(k,q,v){if(cur===k&&phase===3&&guideShown){sysNote(guideMsg(),2000,q);if(v){try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}}}}
 function addMsg(k,x){stampM(x);R[k].t=nowStr();if(cur===k)push(k,x);else R[k].m.push(x)}
 function runNotice(){if(noticeRun)return;noticeRun=true;const r=R.notice;
  setTimeout(()=>{addMsg('notice',['박서연','떠여니눈 띠드버거가 먹구시포용ㅇ','','',71]);const i=r.m.length-1;
   setTimeout(()=>{r.m[i][1]='삭제된 메시지입니다.';r.m[i][4]=0;
    if(cur==='notice'){const e=document.querySelector(`#cbody .m[data-i="${i}"] .bub`);if(e){e.textContent=r.m[i][1];e.classList.add('del');const u=e.closest('.m').querySelector('.uc');if(u)u.remove()}}
-   setTimeout(()=>{addMsg('notice',['박서연','죄송합니다.. 방을 착각했어요','','',69]);noticeDone=true;showGuide('notice')},1500)},2000)},1000)}
+   setTimeout(()=>{addMsg('notice',['박서연','죄송합니다.. 방을 착각했어요','','',69]);noticeDone=true;clearTimeout(guideT);guideT=setTimeout(()=>showGuide('notice',true),1300)},1500)},1200)},1000)}
 $('reset').onclick=()=>{const k=cur;if(!k||!R[k].s)return;R[k].gen++;R[k].m.length=R[k].n0;step[k]=0;openRoom(k)};
 function closeChat(){
- if(backLock)return;
+ if(backLock){if(guideShown){try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}sysNote(guideMsg(),2000,true)}return}
  checkDotLeave();$('chat').classList.remove('open');cur=null;render();
  }
 function feedTeam(i){const r=R.team,x=stampM(r.init[i]);teamOn=true;r.t=nowStr();
@@ -356,12 +362,23 @@ function feedHold(i){const t=R.team,x=stampM(t.hold[i]);t.t=nowStr();
  if(cur==='team')push('team',x);
  else{t.m.push(x);t.ur=(t.ur||0)+1;read.delete('team');toast(t.n,x[0]+' : '+x[1],'team',true)}
  if($('list').classList.contains('open'))render();else badges();
- if(i<t.hold.length-1)setTimeout(()=>feedHold(i+1),1300)}
+ if(i<t.hold.length-1)setTimeout(()=>feedHold(i+1),1300);else{holdFin=true;if(cur==='team')armJagi()}}
+/* 팀플 방의 '.' 메시지를 다 읽으면 '.'에게서 "자기?" 도착 → '.' 방에서 단어 입력 대화 */
+let holdFin=false,jagiOn=false;
+function armJagi(){if(jagiOn)return;jagiOn=true;setTimeout(feedJagi,2500)}
+function feedJagi(){const d=R.dot,x=stampM(['.','자기?']);d.t=nowStr();d.rs='.';d.gen=0;
+ d.s=[[['누구세요?',['누구긴 자기 애인이지','오늘도 나 기다리면 돼?','얼른와 나 만나러']],['웅 자기',['그래 그래 우리 자기 착하다','하루종일 자기 생각만 했어','보고 싶으니까 얼른 나 만나러 와']]]];
+ if(cur==='dot'){push('dot',x);d.n0=d.m.length;chips('dot')}
+ else{d.m.push(x);d.n0=d.m.length;read.delete('dot');d.ur=(d.ur||0)+1;toast('.','자기?','dot',true);if($('list').classList.contains('open'))render();else badges()}}
 function arrive(){if(dot)return;dot=true;R.dot.m.forEach(stampM);render();toast('.','지금 뭐 해요','dot')}
-function toast(n,p,k,f){if(!$('lock').classList.contains('gone'))return buzz(f);$('tn').textContent=n;$('tp').textContent=p;buzz(f);
- clearTimeout(dsT);{const e=$('toast');e.style.transition='';e.style.transform='';e.style.opacity=''}
- $('tb').onclick=()=>{if(Date.now()<toastDrag)return;if(k&&roomOk(k)){show('list');openRoom(k)}};
- $('toast').classList.add('on');clearTimeout(tT);tT=setTimeout(hideToast,3000)}
+let swT=null;
+function toast(n,p,k,f){if(!$('lock').classList.contains('gone'))return buzz(f);buzz(f);
+ const e=$('toast'),go=()=>{$('tn').textContent=n;$('tp').textContent=p;
+  clearTimeout(dsT);e.style.transition='';e.style.transform='';e.style.opacity='';
+  $('tb').onclick=()=>{if(Date.now()<toastDrag)return;if(k&&roomOk(k)){show('list');openRoom(k)}};
+  e.classList.add('on');clearTimeout(tT);tT=setTimeout(hideToast,3000)};
+ clearTimeout(swT);
+ if(e.classList.contains('on')){clearTimeout(tT);e.style.transition='';e.style.transform='';e.style.opacity='';e.classList.remove('on');swT=setTimeout(go,300)}else go()}
 function hideToast(){$('toast').classList.remove('on')}
 /* 알림 배너: 왼쪽/오른쪽으로 밀어서 없애기 */
 let dsT=null,toastDrag=0;
@@ -381,12 +398,11 @@ function dismissToast(d){const t=$('toast');clearTimeout(tT);t.style.transition=
 let jb=false;
 function purgeJb(){let ch=false;Object.keys(E).forEach(k=>{const r=E[k].filter(x=>!x.includes('조별'));if(r.length!==E[k].length){ch=true;if(r.length)E[k]=r;else delete E[k]}});if(ch)save();selD=null;cal()}
 function leaveCal(){if($('cal').classList.contains('open')){
- if(phase===3&&(E['9-8']||[]).some(x=>x.includes('조별')))calHit=true;
- purgeJb()}}
+ if(phase===3&&(E['9-8']||[]).some(x=>x.includes('조별')))calHit=true}}
 function show(id){if(id!=='cal')leaveCal();document.querySelectorAll('.app').forEach(a=>a.classList.remove('open'));$(id).classList.add('open');P.classList.add('dark');if(id==='list')render()}
 function goHome(){leaveCal();checkDotLeave();document.querySelectorAll('.app').forEach(a=>a.classList.remove('open'));P.classList.remove('dark');cur=null;
  if(calHit&&phase===3){calHit=false;release()}}
-document.querySelectorAll('[data-a]').forEach(e=>e.onclick=()=>{const a=e.dataset.a;if(!(phase>=4||(phase===3?(ttOpened?['list','memo','cal']:['list','memo']):['list']).includes(a))){sysNote(guideMsg());return}show(a)});
+document.querySelectorAll('[data-a]').forEach(e=>e.onclick=()=>{const a=e.dataset.a;if(!(phase>=4||(phase===3?(ttOpened?['list','memo','cal','tel','music']:['list','memo','tel','music']):['list']).includes(a))){sysNote(guideMsg());return}show(a)});
 document.querySelectorAll('[data-h]').forEach(e=>e.onclick=()=>{if(e.closest('#memo')&&$('ndet').style.display==='block'){memoList();return}goHome()});
 $('back').onclick=closeChat;
 $('ind').onclick=()=>{if(!$('lock').classList.contains('gone')){if(lnDone)openAfterLN();return}
@@ -453,15 +469,30 @@ $('tbody').innerHTML=[['friend','지수',R.friend.e,'#e7d3ef','부재중 전화'
  b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end)})();
 
 /* memo */
-const N=[['시간표','이번 학기 시간표\n월 · 교양 팀플\n수 · 전공 2과목\n금 · 공강\n\n※ 수강 정정은 금요일 18시까지'],['교양 팀플 3조','발표 – 노태하\nPPT – 나\n자료 – 9월 8일에 조별 모임'],['사야 할 것','교내 편의점 초코우유\n학생회관 카페 신메뉴\n다이소 충전 케이블']];
+const N=[['시간표','시간표 외우기','timetable.png'],['교양 팀플 3조','발표 – 노태하\nPPT – 나\n자료 – 9월 8일에 조별 모임'],['사야 할 것','교내 편의점 초코우유\n학생회관 카페 신메뉴\n다이소 충전 케이블']];
 function memoList(){$('ndet').style.display='none';$('mlist').style.display='block';$('mh').textContent='메모';
- $('mlist').innerHTML=N.map((n,i)=>`<div class="note" data-i="${i}"><b>${n[0]}</b><p>${n[1].split('\n')[0]}</p></div>`).join('');
- document.querySelectorAll('.note').forEach(e=>e.onclick=()=>{const n=N[+e.dataset.i];$('mlist').style.display='none';$('ndet').style.display='block';$('ndet').textContent=n[1];$('mh').textContent=n[0];
+ $('mlist').innerHTML=N.map((n,i)=>`<div class="note" data-i="${i}"><b>${n[0]}</b><p>${(l=>l.length>12?l.slice(0,12)+'…':l)(n[1].split('\n')[0])}</p></div>`).join('');
+ document.querySelectorAll('.note').forEach(e=>e.onclick=()=>{const n=N[+e.dataset.i];$('mlist').style.display='none';$('ndet').style.display='block';$('ndet').textContent=n[1];if(n[2]){const im=document.createElement('img');im.className='nimg';im.src=n[2];im.alt='시간표';im.onclick=()=>openImg(n[2]);im.onerror=()=>{const d=document.createElement('div');d.className='nimg ph';d.textContent='🖼️ 시간표 이미지';im.replaceWith(d)};$('ndet').appendChild(im)}$('mh').textContent=n[0];
   if(+e.dataset.i===0&&phase===3&&!ttOpened){ttOpened=true;setTimeout(()=>sysNote(CAL_GUIDE,1500,true),1000)}})}
 memoList();
+/* 이미지 보기: 핀치/휠/더블탭 확대, 확대 중 드래그 이동 */
+const IV=$('imgv'),IM=$('imgvi'),pts=new Map();let ivS=1,ivX=0,ivY=0,pd=0,lastTap=0,sx=0,sy=0;
+function ivApply(){if(ivS<=1){ivS=1;ivX=0;ivY=0}IM.style.transform=`translate(${ivX}px,${ivY}px) scale(${ivS})`}
+function openImg(src){IM.src=src;ivS=1;ivX=0;ivY=0;ivApply();IV.classList.add('on')}
+function closeImg(){IV.classList.remove('on');pts.clear()}
+$('imgvx').onclick=closeImg;
+IV.addEventListener('pointerdown',e=>{if(e.target.id==='imgvx')return;try{IV.setPointerCapture(e.pointerId)}catch(_){}pts.set(e.pointerId,{x:e.clientX,y:e.clientY});sx=e.clientX;sy=e.clientY;if(pts.size===2){const[a,b]=[...pts.values()];pd=Math.hypot(a.x-b.x,a.y-b.y)}});
+IV.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+ if(pts.size===2){const[a,b]=[...pts.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pd)ivS=Math.min(6,Math.max(1,ivS*d/pd));pd=d;ivApply()}
+ else if(pts.size===1&&ivS>1){ivX+=dx;ivY+=dy;ivApply()}});
+const ivUp=e=>{if(!pts.has(e.pointerId))return;const one=pts.size===1;pts.delete(e.pointerId);pd=0;
+ if(one&&e.type==='pointerup'&&Math.hypot(e.clientX-sx,e.clientY-sy)<10&&e.target.id!=='imgvx'){const n=Date.now();if(n-lastTap<300){ivS=ivS>1?1:2.5;ivX=0;ivY=0;ivApply();lastTap=0}else lastTap=n}};
+IV.addEventListener('pointerup',ivUp);IV.addEventListener('pointercancel',ivUp);
+IV.addEventListener('wheel',e=>{e.preventDefault();ivS=Math.min(6,Math.max(1,ivS*(e.deltaY<0?1.15:.87)));ivApply()},{passive:false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeImg()});
 
 /* calendar (202X년 표기, 2026년 요일 배열) */
-const MS=[8,9,11];let mi=1,selD=null,E={'9-1':['개강'],'9-4':['수강정정 마감']};
+const MS=[8,9,11];let mi=1,selD=null,E=(()=>{const o={},add=(m,a,b,t)=>{for(let d=a;d<=b;d++)(o[m+'-'+d]=o[m+'-'+d]||[]).push(t)};add(8,5,7,'1차 수강신청');add(8,19,19,'수강확정여부 확인');add(8,20,21,'2차 수강신청');add(8,24,27,'2학기 등록');add(9,1,1,'개강');add(9,14,15,'수강취소');return o})();
 try{localStorage.removeItem('ev')}catch(e){}
 const save=()=>{};
 function cal(){const M=MS[mi],f=new Date(2026,M-1,1).getDay(),n=new Date(2026,M,0).getDate();
