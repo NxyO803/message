@@ -266,7 +266,7 @@ const R={
 [['dept',[14,16,19,23,27,31]],['notice',[48,52]]].forEach(([k,a])=>R[k].m.forEach((x,i)=>{x[2]='';x[3]='';x[4]=a[i]}));
 R.dept.later=R.dept.m.splice(3);
 const order=['chae','dept','notice','ad','mom'];
-const read=new Set(['ad','mom']);let dot=false,cur=null,taps=0,tt=null,tT=null,step={team:0,friend:0};let phase=0,teamOn=false,teamReady=false,friendOn=false;const GUIDE='캘린더에 일정을 등록해보자.';let sysT=null;
+const read=new Set(['ad','mom']);let dot=false,cur=null,taps=0,tt=null,tT=null,step={team:0,friend:0};let phase=0,teamOn=false,teamReady=false,friendOn=false;const GUIDE='시간표가 어떻게 됐더라? 어딘가 기록해 두었을 텐데.';let sysT=null;
 function shake(){P.classList.remove('buzz','shake');void P.offsetWidth;P.classList.add('shake');try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}}
 function sysNote(t,ms,quiet){const b=$('sysbar');b.textContent=t;b.classList.add('on');if(!quiet)shake();clearTimeout(sysT);sysT=setTimeout(()=>b.classList.remove('on'),ms||1200)}
 /* 진행 단계: 0 설채이 → 1 학번 공지방 → 2 교양 팀플 3조 → 3 캘린더 일정 등록 → 4 자유 */
@@ -321,7 +321,7 @@ function runDept(){if(deptRun)return;deptRun=true;const r=R.dept;
    next(i+1)},i?1500:1200)};
  next(0)}
 let dotRun=false;
-function runDot(){if(dotRun)return;dotRun=true;setTimeout(()=>{const x=stampM(['.','읽었으면 대답해요 자기']);
+function runDot(){if(dotRun)return;dotRun=true;setTimeout(()=>{const x=stampM(['.','읽었으면 대답해줘요 자기']);
  if(cur==='dot')push('dot',x);else{R.dot.m.push(x);read.delete('dot');badges();if($('list').classList.contains('open'))render()}},1500)}
 let noticeRun=false;
 function addMsg(k,x){stampM(x);R[k].t=nowStr();if(cur===k)push(k,x);else R[k].m.push(x)}
@@ -529,7 +529,7 @@ const AUDIO=new Audio();AUDIO.preload='metadata';let aok=true,asrc='';
 AUDIO.addEventListener('error',()=>{aok=false});
 AUDIO.addEventListener('loadedmetadata',()=>{if(isFinite(AUDIO.duration)&&AUDIO.duration>0){T[ti][2]=Math.round(AUDIO.duration);mus();msPos()}});
 /* 재생 모드: 0 전체 1회 재생(기본, 5번 곡이 끝나면 정지) / 1 전체 반복 / 2 한 곡 반복 */
-let rmode=0,lastEnd=0;const RM=['▶ 전체 재생 (1회)','🔁 전체 반복','🔂 한 곡 반복'];
+let rmode=0,lastEnd=0;const RM=['▶ 전체 재생','🔁 전체 반복','🔂 한 곡 반복'];
 function rmUpdate(){$('rm').textContent=RM[rmode]}
 function trackEnded(){
  const n=Date.now();if(n-lastEnd<800)return;lastEnd=n;
