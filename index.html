@@ -367,7 +367,7 @@ function runNotice(){if(noticeRun)return;noticeRun=true;const r=R.notice;
  setTimeout(()=>{addMsg('notice',['박서연','떠여니눈 띠드버거가 먹구시푼뎅ㅇ','','',71]);const i=r.m.length-1;
   setTimeout(()=>{r.m[i][1]='삭제된 메시지입니다.';r.m[i][4]=0;
    if(cur==='notice'){const e=document.querySelector(`#cbody .m[data-i="${i}"] .bub`);if(e){e.textContent=r.m[i][1];e.classList.add('del');const u=e.closest('.m').querySelector('.uc');if(u)u.remove()}}
-   setTimeout(()=>{addMsg('notice',['박서연','죄송합니다 방을 착각했어요..','','',69]);noticeDone=true;clearTimeout(guideT);guideT=setTimeout(()=>showGuide('notice',true),1300)},1500)},1200)},1000)}
+   setTimeout(()=>{addMsg('notice',['박서연','죄송합니다 방을 착각했어요..','','',69]);noticeDone=true;clearTimeout(guideT);guideT=setTimeout(()=>showGuide('notice',true),1300)},1500)},1500)},1000)}
 $('reset').onclick=()=>{const k=cur;if(!k||!R[k].s)return;R[k].gen++;R[k].m.length=R[k].n0;step[k]=0;openRoom(k)};
 function closeChat(){
  if(backLock){if(guideShown){try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}sysNote(guideMsg(),2000,true)}return}
@@ -393,16 +393,17 @@ function feedHold(i){const t=R.team,x=stampM(t.hold[i]);t.t=nowStr();
  if($('list').classList.contains('open'))render();else badges();
  if(i<t.hold.length-1)setTimeout(()=>feedHold(i+1),1300);else{holdFin=true;if(cur==='team')armJagi()}}
 /* 팀플 방의 '.' 메시지를 다 읽으면 '.'에게서 "자기?" 도착 → '.' 방에서 단어 입력 대화 */
+const TAEHA='<img class="avimg" src="taeha.png" alt="태하" data-fb="🥛">';
 let holdFin=false,jagiOn=false;
 function armJagi(){if(jagiOn)return;jagiOn=true;setTimeout(feedJagi,2500)}
-function feedJagi(){const d=R.dot,x=stampM(['.','자기?']);d.t=nowStr();d.rs='.';d.gen=0;
+function feedJagi(){const d=R.dot;d.n='태하';d.e=TAEHA;d.rs='태하';d.m.forEach(y=>{if(y[0]==='.')y[0]='태하'});const x=stampM(['태하','자기?']);d.t=nowStr();d.gen=0;
  d.s=[[['누구세요?',['누구긴 자기 애인이지ㅎㅎ','오늘도 나 기다리면 돼요?','얼른와요 나랑 대화하러','기다리고 있을게']],['웅 자기',['ㅎ 귀여워..','하루종일 자기 생각만 했어','얼른 나랑 대화하러 와요','보고 싶으니까']]]];
- if(cur==='dot'){push('dot',x);d.n0=d.m.length;chips('dot')}
- else{d.m.push(x);d.n0=d.m.length;read.delete('dot');d.ur=(d.ur||0)+1;toast('.','자기?','dot',true);if($('list').classList.contains('open'))render();else badges()}}
+ if(cur==='dot'){$('ctitle').textContent=d.n;document.querySelectorAll('#cbody .who').forEach(w=>{if(w.textContent==='.')w.textContent='태하'});document.querySelectorAll('#cbody .av').forEach(a=>{a.innerHTML=d.e});push('dot',x);d.n0=d.m.length;chips('dot')}
+ else{d.m.push(x);d.n0=d.m.length;read.delete('dot');d.ur=(d.ur||0)+1;toast('태하','자기?','dot',true);if($('list').classList.contains('open'))render();else badges()}}
 function arrive(){if(dot)return;dot=true;R.dot.m.forEach(stampM);render();toast('.','지금 뭐 해요','dot')}
 let swT=null;
-function toast(n,p,k,f){if(!$('lock').classList.contains('gone'))return buzz(f);buzz(f);
- const e=$('toast'),go=()=>{$('tn').textContent=n;$('tp').textContent=p;
+function toast(n,p,k,f,img){if(!$('lock').classList.contains('gone'))return buzz(f);buzz(f);
+ const e=$('toast'),go=()=>{$('tn').textContent=n;$('tp').textContent=p;const ic=$('tb').querySelector('.ico');if(img){ic.className='ico';ic.style.overflow='hidden';ic.style.background='#8b6b52';ic.innerHTML=img}else{ic.className='ico msgr';ic.style.overflow='';ic.style.background='';ic.innerHTML='<svg><use href="#bub"/></svg>'}
   clearTimeout(dsT);e.style.transition='';e.style.transform='';e.style.opacity='';
   $('tb').onclick=()=>{if(Date.now()<toastDrag)return;if(k&&roomOk(k)){show('list');openRoom(k)}};
   e.classList.add('on');clearTimeout(tT);tT=setTimeout(hideToast,3000)};
