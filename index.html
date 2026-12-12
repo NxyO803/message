@@ -65,7 +65,7 @@ svg{display:block}
 .mini .art{width:46px;height:46px;border-radius:13px;background:linear-gradient(145deg,#c9d9ed,#f3dfe4);display:grid;place-items:center;font-size:24px;cursor:pointer}
 .mini .mt{flex:1;min-width:0}.mini b{font-size:15px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .mini .bar{margin-top:5px}
-#music{overflow-y:auto;scrollbar-width:none;padding-bottom:28px}#music::-webkit-scrollbar{display:none}#music>*{flex-shrink:0}
+.mscroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:28px}.mscroll::-webkit-scrollbar{display:none}
 .pltabs{display:flex;gap:6px;margin:10px 22px 0;overflow-x:auto;scrollbar-width:none}.pltabs::-webkit-scrollbar{display:none}
 .plt{flex:none;max-width:130px;padding:7px 13px;border-radius:16px;background:rgba(255,255,255,.55);font-size:13px;font-weight:700;color:#46556d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.plt.on{background:var(--navy);color:#fff}
 .pla{display:flex;gap:6px;margin:8px 22px 0;flex-wrap:wrap;align-items:center}.pla:empty{display:none}
@@ -217,6 +217,7 @@ svg{display:block}
   </div>
   <div class="app" id="music">
     <div class="nav"><button class="back" data-h="1"><svg><use href="#bk"/></svg></button><h2>음악</h2></div>
+    <div class="mscroll">
     <div class="disc" id="dc">🎹</div>
     <div class="mtt"><b id="stl"></b><span id="sar"></span></div>
     <div class="prog" id="prog"><i id="pbar"></i></div><div class="tm"><span id="tc">0:00</span><span id="td"></span></div>
@@ -224,6 +225,7 @@ svg{display:block}
     <div class="rmw"><button id="rm"></button></div>
     <div class="pltabs" id="pltabs"></div><div class="pla" id="plact"></div>
     <div class="tl glass" id="tl"></div>
+    </div>
   </div>
 
   <div class="bgmask" id="bgmask"><div class="bgbox"><div class="bgt">🎵 BGM을 재생하시겠습니까?</div><div class="bgs">언제든 음악 재생바의 버튼으로 재생 할 수 있어요!</div><div class="bgbtns"><button id="bgyes">예</button><button id="bgno">아니요</button></div></div></div>
