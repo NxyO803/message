@@ -300,13 +300,13 @@ const R={
 [['dept',[14,16,19,23,27,31]],['notice',[48,52]]].forEach(([k,a])=>R[k].m.forEach((x,i)=>{x[2]='';x[3]='';x[4]=a[i]}));
 R.dept.later=R.dept.m.splice(3);
 const order=['chae','dept','notice','ad','mom'];
-const read=new Set(['ad','mom']);let dot=false,cur=null,taps=0,tt=null,tT=null,step={team:0,friend:0,dot:0};let phase=0,teamOn=false,teamReady=false,friendOn=false;const GUIDE='시간표가 어떻게 됐더라?\n어딘가 기록해 두었을 텐데.',CAL_GUIDE='캘린더에 일정을 추가하자.\n‘조별 모임’';let ttOpened=false,calHit=false,backLock=false,guideShown=false;let sysT=null;
+const read=new Set(['ad','mom']);let dot=false,cur=null,taps=0,tt=null,tT=null,step={team:0,friend:0,dot:0};let phase=0,teamOn=false,teamReady=false,friendOn=false;const GUIDE='시간표가 어떻게 됐더라?\n어딘가 기록해 두었을 텐데.',CAL_GUIDE='캘린더에 일정을 추가하자.\n‘팀플 모임’';let ttOpened=false,calHit=false,backLock=false,guideShown=false;let sysT=null;
 function shake(){P.classList.remove('buzz','shake');void P.offsetWidth;P.classList.add('shake');try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}}
 function sysNote(t,ms,quiet){const b=$('sysbar');b.textContent=t;b.classList.add('on');if(!quiet)shake();clearTimeout(sysT);sysT=setTimeout(()=>b.classList.remove('on'),String(t).includes('\n')?2000:(ms||1200))}
 /* 진행 단계: 0 설채이 → 1 학번 공지방 → 2 교양 팀플 3조 → 3 캘린더 일정 등록 → 4 자유 */
 const ALLOW=[['chae'],['chae','dept'],['chae','dept','team'],['team']];
 const roomOk=k=>phase>=4||k==='ad'||k==='mom'||(phase===3&&guideShown&&k!=='friend')||ALLOW[phase].includes(k);
-function guideMsg(){return phase===0?'먼저 ‘설채이’ 메시지부터 읽어보자.':phase===1?'노태하? 어디서 들어 봤는데.\n‘학번 공지방’을 읽어보면 알 수 있을까?':phase===2?(teamOn?'팀플 채팅방이 만들어 졌어. 확인해 보자.':'잠깐, 곧 새 메시지가 올 것 같아.'):ttOpened?CAL_GUIDE:GUIDE}
+function guideMsg(){return phase===0?'먼저 ‘설채이’ 메시지부터 읽어보자.':phase===1?'‘노태하?’ 어디서 들어 봤는데.\n‘학번 공지방’을 읽어보면 알 수 있을까?':phase===2?(teamOn?'팀플 채팅방이 만들어 졌어. 확인해 보자.':'잠깐, 곧 새 메시지가 올 것 같아.'):ttOpened?CAL_GUIDE:GUIDE}
 const $=id=>document.getElementById(id),P=$('phone');
 const un=k=>read.has(k)?0:(R[k].ur??R[k].m.length);
 const total=()=>Object.keys(R).reduce((a,k)=>a+((k!=='dot'||dot)?un(k):0),0);
@@ -359,7 +359,7 @@ function runDept(){if(deptRun)return;deptRun=true;const r=R.dept;
 let dotRun=false;
 function runDot(){if(dotRun)return;dotRun=true;setTimeout(()=>{const x=stampM(['.','읽었으면 대답해줘요 자기']);
  dotSecond=true;
- if(cur==='dot')push('dot',x);else{R.dot.m.push(x);read.delete('dot');badges();if($('list').classList.contains('open'))render()}},1500)}
+ if(cur==='dot')push('dot',x);else{R.dot.m.push(x);read.delete('dot');badges();if($('list').classList.contains('open'))render()}},1000)}
 let noticeRun=false,noticeDone=false,guideT=null;
 function showGuide(k,q,v){if(cur===k&&phase===3&&guideShown){sysNote(guideMsg(),2000,q);if(v){try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}}}}
 function addMsg(k,x){stampM(x);R[k].t=nowStr();if(cur===k)push(k,x);else R[k].m.push(x)}
@@ -426,9 +426,9 @@ function dismissToast(d){const t=$('toast');clearTimeout(tT);t.style.transition=
   else tT=setTimeout(hideToast,3000)};
  t.addEventListener('pointerup',end);t.addEventListener('pointercancel',end)})();
 let jb=false;
-function purgeJb(){let ch=false;Object.keys(E).forEach(k=>{const r=E[k].filter(x=>!x.includes('조별'));if(r.length!==E[k].length){ch=true;if(r.length)E[k]=r;else delete E[k]}});if(ch)save();selD=null;cal()}
+function purgeJb(){let ch=false;Object.keys(E).forEach(k=>{const r=E[k].filter(x=>!x.includes('팀플'));if(r.length!==E[k].length){ch=true;if(r.length)E[k]=r;else delete E[k]}});if(ch)save();selD=null;cal()}
 function leaveCal(){if($('cal').classList.contains('open')){
- if(phase===3&&(E['9-8']||[]).some(x=>x.includes('조별')))calHit=true}}
+ if(phase===3&&(E['9-8']||[]).some(x=>x.includes('팀플')))calHit=true}}
 function show(id){if(id!=='cal')leaveCal();document.querySelectorAll('.app').forEach(a=>a.classList.remove('open'));$(id).classList.add('open');P.classList.add('dark');if(id==='list')render()}
 function goHome(){leaveCal();checkDotLeave();document.querySelectorAll('.app').forEach(a=>a.classList.remove('open'));P.classList.remove('dark');cur=null;
  if(calHit&&phase===3){calHit=false;release()}}
@@ -499,7 +499,7 @@ $('tbody').innerHTML=[['friend','지수',R.friend.e,'#e7d3ef','부재중 전화'
  b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end)})();
 
 /* memo */
-const N=[['시간표','시간표 외우기','timetable.png'],['교양 팀플 3조','발표 – 노태하\nPPT – 나\n자료 – 9월 8일에 조별 모임'],['해야 할 일','교내 편의점 초코우유\n학생회관 카페 신메뉴\n다이소 충전 케이블',null,1]];const CK=[];
+const N=[['시간표','시간표 외우기','timetable.png'],['교양 팀플 3조','발표 – 노태하\nPPT – 나\n자료 – 9월 8일에 팀플 모임'],['해야 할 일','교내 편의점 초코우유\n학생회관 카페 신메뉴\n다이소 충전 케이블',null,1]];const CK=[];
 function memoList(){$('ndet').style.display='none';$('mlist').style.display='block';$('mh').textContent='메모';
  $('mlist').innerHTML=N.map((n,i)=>`<div class="note" data-i="${i}"><b>${n[0]}</b><p>${(l=>l.length>12?l.slice(0,12)+'…':l)(n[1].split('\n')[0])}</p></div>`).join('');
  document.querySelectorAll('.note').forEach(e=>e.onclick=()=>{const n=N[+e.dataset.i];$('mlist').style.display='none';$('ndet').style.display='block';$('ndet').textContent='';if(n[3]){n[1].split('\n').forEach((t,j)=>{const r=document.createElement('div');r.className='ck'+(CK[j]?' on':'');r.innerHTML='<i></i><span></span>';r.querySelector('span').textContent=t;r.onclick=()=>{CK[j]=!CK[j];r.classList.toggle('on',!!CK[j])};$('ndet').appendChild(r)})}else $('ndet').textContent=n[1];if(n[2]){const im=document.createElement('img');im.className='nimg';im.src=n[2];im.alt='시간표';im.onclick=()=>openImg(n[2]);im.onerror=()=>{const d=document.createElement('div');d.className='nimg ph';d.textContent='🖼️ 시간표 이미지';im.replaceWith(d)};$('ndet').appendChild(im)}$('mh').textContent=n[0];
@@ -547,7 +547,7 @@ function barsHtml(M,days){const runs=[];let act={};
  runs.forEach(r=>{if(r.l<2)h+=`<div class="ev" style="grid-column:${r.s+1}/span ${r.e-r.s+1};grid-row:${r.l+1};background:${evc(r.x)}">${escC(r.x)}</div>`});
  days.forEach((d,c)=>{if(!d)return;const n=runs.filter(r=>r.l>=2&&r.s<=c&&r.e>=c).length;if(n)h+=`<div class="ev mo" style="grid-column:${c+1};grid-row:3">+${n}</div>`});
  return `<div class="evl">${h}</div>`}
-function battUpdate(){const chg=(E['9-8']||[]).some(x=>x.includes('조별')),f=$('bfill');f.setAttribute('width',chg?'15':'4');f.setAttribute('fill',chg?'#34c759':'#ff3b30');$('bbolt').style.display=chg?'':'none'}
+function battUpdate(){const chg=(E['9-8']||[]).some(x=>x.includes('팀플')),f=$('bfill');f.setAttribute('width',chg?'15':'4');f.setAttribute('fill',chg?'#34c759':'#ff3b30');$('bbolt').style.display=chg?'':'none'}
 function cal(){const M=MS[mi];
  $('ct').textContent=`202X년 ${M}월`;let h='<div class="wkh">'+'일월화수목금토'.split('').map(x=>`<div class="w">${x}</div>`).join('')+'</div>';
  weeks(M).forEach(days=>{h+='<div class="wk">'+days.map((d,c)=>d?`<div class="d ${c===0?'sun':''} ${holDay(M,d)?'hol':''} ${selD===d?'sel':''} ${M===9&&d===3?'today':''}" data-d="${d}">${d}</div>`:'<div></div>').join('')+barsHtml(M,days)+'</div>'});
