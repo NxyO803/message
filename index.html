@@ -245,6 +245,9 @@ svg{display:block}
 </div>
 
 <script>
+/* 설채이 이미지 로드 실패 시 사탕 아이콘으로 대체 */
+const CANDY='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="38" height="38"><path d="M4.500 14.500 15 21.500v5L4.500 33.500Q2 24 4.500 14.500Z" fill="#fff" stroke="#e0507a" stroke-width="1.500" stroke-linejoin="round"/><path d="M43.500 14.500 33 21.500v5l10.500 7Q46 24 43.500 14.500Z" fill="#fff" stroke="#e0507a" stroke-width="1.500" stroke-linejoin="round"/><circle cx="24" cy="24" r="11.500" fill="#ff6b94" stroke="#d93d69" stroke-width="1.500"/><path d="M15 19.500Q24 13.500 33 19.500M13.800 25.500Q24 19.500 34.200 25.500M17 31Q24 26.500 31 31" stroke="#fff" stroke-width="2.200" fill="none" stroke-linecap="round" opacity=".9"/><ellipse cx="19" cy="18.500" rx="3.200" ry="1.800" fill="#fff" opacity=".55" transform="rotate(-35 19 18.500)"/></svg>';
+document.addEventListener('error',ev=>{const t=ev.target;if(t&&t.classList&&t.classList.contains('avimg')){t.outerHTML=t.dataset.fb||CANDY}},true);
 const R={
  chae:{n:'설채이',e:'<img class="avimg" src="chae.png" alt="설채이">',bg:'#f7c7d4',t:'오후 4:08',g:0,m:[['채이','속보 속보!!'],['채이','아니 글쎄 폰 뒤에 끼워 다니는 증사 밴드부 노태하 라던뎅!?'],['채이','이거 실화야?'],['채이','알고 있었어용?!?!?']]},
  dept:{n:'2x학번 공지방',e:'🎓',bg:'#bcd1ea',t:'오후 4:07',g:1,cnt:87,m:[['김민재','노태하 증사 들고 다니는 애 우리 과라며?'],['박서연','노태하? 밴드부 동아리?'],['김민재','ㅇㅇ 맞음'],['한도윤','남자냐? 관심없다ㅋㅋ '],['박서연','설채이가 누군지 아는거 아냐?'],['설채이','글쎄~ 알아도 안 알려줄래 ㅎ']]},
@@ -255,7 +258,7 @@ const R={
   done(){phase=3;feedFriend(0);setTimeout(()=>sysNote(GUIDE,1200,true),900)}},
  ad:{n:'XX대학교 알리미',e:'🏷️',bg:'#e3e6ec',t:'오전 11:30',g:0,m:[['광고','(광고) 초코우유 1+1 학생회관 편의점 이번 주 한정'],['광고','(광고) 교내 카페 신메뉴 오픈! 수요일 한정 디저트']]},
  mom:{n:'엄마',e:'🌷',bg:'#f8d4c4',t:'오전 9:02',g:0,m:[['엄마','밥은 먹고 다니니','','오전 8:51'],['엄마','학교는 어때.','','오전 8:51'],['나','잘 먹고 다녀, 걱정 마','me','오전 8:58'],['엄마','그래 그래. 용돈 부족하면 말해.','','오전 9:00'],['나','사랑해 엄마','me','오전 9:01'],['엄마','엄마도. 우리 딸 사랑해','','오전 9:02']]},
- friend:{n:'지수',e:'🧸',bg:'#e7d3ef',t:'',g:0,n0:2,gen:0,m:[],init:[['지수','야 2학기 조졌다 벌써ㅠㅠ 과제 개빡세 진짜루'],['지수','너 요즘 연락이 뜸하다? 설마 연애함?? ㅋㅋ']],
+ friend:{n:'지수',e:'<img class="avimg" src="jisu.png" alt="지수" data-fb="🧸">',bg:'#e7d3ef',t:'',g:0,n0:2,gen:0,m:[],init:[['지수','야 2학기 조졌다 벌써ㅠㅠ 과제 개빡세 진짜루'],['지수','너 요즘 연락이 뜸하다? 설마 연애함?? ㅋㅋ']],
   s:[[['연애는 무슨ㅋㅋㅋ','근데 왜 답이 이렇게 느림?? 수상해 너'],['…비밀','헐 진짜야??? 누구 누구 누구'],['개소리 그만하고 과제나 하러가','ㅠㅠ 매정하다 매정해']],[['나중에 말해줄게','ㅁㅊ 나 개큰기대할게?'],['진짜 아니라니까','강한 부정은 강한 긍정이랬어'],['과제 끝내고 연락해','웅웅 알게또 자기얌']]]},
  dot:{n:'.',e:'🥛',bg:'#8b6b52',t:'방금',g:0,m:[['.','지금 뭐 해요']]}
 };
@@ -412,7 +415,7 @@ function startLN(){if(started)return;started=true;const r=LN.slice(5);r.forEach(
 addEventListener('pointerdown',()=>{try{navigator.vibrate&&navigator.vibrate(1)}catch(e){}},{once:true});
 
 /* phone */
-$('tbody').innerHTML=[['mom','엄마','🌷','#f8d4c4','부재중 전화','오전 9:00'],['friend','지수','🧸','#e7d3ef','부재중 전화','오전 8:38']].map(r=>`<div class="row" data-k="${r[0]}"><div class="av" style="background:${r[3]}">${r[2]}</div><div class="rt"><div class="rn"><b style="color:#d4566a">${r[1]}</b></div><div class="rp">${r[4]}</div></div><div class="rm"><span>${r[5]}</span></div></div>`).join('');
+$('tbody').innerHTML=[['mom','엄마','🌷','#f8d4c4','부재중 전화','오전 9:00'],['friend','지수',R.friend.e,'#e7d3ef','부재중 전화','오전 8:38']].map(r=>`<div class="row" data-k="${r[0]}"><div class="av" style="background:${r[3]}">${r[2]}</div><div class="rt"><div class="rn"><b style="color:#d4566a">${r[1]}</b></div><div class="rp">${r[4]}</div></div><div class="rm"><span>${r[5]}</span></div></div>`).join('');
 
 /* list swipe bounce */
 (()=>{const b=$('lbody'),r=$('rooms');let x0=null,y0=0,m=0;
