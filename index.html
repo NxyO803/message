@@ -210,7 +210,7 @@ svg{display:block}
   </div>
   <div class="app" id="music">
     <div class="nav"><button class="back" data-h="1"><svg><use href="#bk"/></svg></button><h2>음악</h2></div>
-    <div class="disc">🎹</div>
+    <div class="disc" id="dc">🎹</div>
     <div class="mtt"><b id="stl"></b><span id="sar"></span></div>
     <div class="prog" id="prog"><i id="pbar"></i></div><div class="tm"><span id="tc">0:00</span><span id="td"></span></div>
     <div class="ctl"><button id="pr">⏮</button><button class="pbtn" id="pp">▶</button><button id="nt">⏭</button></div>
@@ -389,8 +389,23 @@ $('pv').onclick=()=>{mi=(mi+2)%3;selD=null;cal()};$('nx').onclick=()=>{mi=(mi+1)
 
 /* music */
 const T=[['우연이라는 이름의 빌미','연습 녹음 · 1',178],['달콤한 거짓말의 온도','연습 녹음 · 2',174],['가면 뒤의 온도 차','연습 녹음 · 3',182],['어긋난 시나리오','연습 녹음 · 4',169],['새벽을 건너는 진심','연습 녹음 · 5',149]];
+/* 커버: music/cover1.jpg ~ cover5.jpg(곡별) → 없으면 music/cover.jpg(공통) → 없으면 이모지. png도 가능 */
+const CV={};let cvTi=-1;
+function findCover(i,cb){if(i in CV){cb(CV[i]);return}
+ const c=['music/cover'+(i+1)+'.jpg','music/cover'+(i+1)+'.png','music/cover.jpg','music/cover.png'];
+ (function next(k){if(k>=c.length){CV[i]='';cb('');return}
+  const im=new Image();im.onload=()=>{CV[i]=c[k];cb(c[k])};im.onerror=()=>next(k+1);im.src=c[k]})(0)}
+/* 잠금 화면·제어센터 연동 (Media Session) */
+const MS_OK='mediaSession' in navigator;
+function msMeta(u){if(!MS_OK)return;try{const t=T[ti];navigator.mediaSession.metadata=new MediaMetadata({title:t[0],artist:'NxyO803',album:'노태하 [대학생 ver.]',artwork:u?[{src:new URL(u,location.href).href}]:[]})}catch(e){}}
+function msState(){if(MS_OK)try{navigator.mediaSession.playbackState=pl?'playing':'paused'}catch(e){}}
+function msPos(){if(!MS_OK)return;try{const d=T[ti][2];navigator.mediaSession.setPositionState({duration:d,playbackRate:1,position:Math.max(0,Math.min(pos,d))})}catch(e){}}
+function setCover(){const i=ti;msMeta('');msPos();findCover(i,u=>{if(i!==ti)return;msMeta(u);
+ [['dc','🎹'],['oa','🎵']].forEach(([id,em])=>{const e=$(id);
+  if(u){e.style.backgroundImage='url("'+u+'")';e.style.backgroundSize='cover';e.style.backgroundPosition='center';e.textContent=''}
+  else{e.style.backgroundImage='';e.textContent=em}})})}
 let ti=0,pos=0,pl=false,pt=null;const fm=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
-function mus(){const t=T[ti];$('stl').textContent=t[0];$('sar').textContent=t[1];$('td').textContent=fm(t[2]);$('mtl').textContent=t[0];
+function mus(){const t=T[ti];if(cvTi!==ti){cvTi=ti;setCover()}$('stl').textContent=t[0];$('sar').textContent=t[1];$('td').textContent=fm(t[2]);$('mtl').textContent=t[0];
  const p=pos/t[2]*100+'%';$('pbar').style.width=p;$('mbar').style.width=p;$('tc').textContent=$('mc').textContent=fm(pos);$('md').textContent=fm(t[2]);
  $('pp').textContent=$('mp').textContent=pl?'❚❚':'▶';
  $('tl').innerHTML=T.map((x,i)=>`<div class="tr ${i===ti?'on':''}" data-i="${i}"><span>${x[0]}</span><span>${fm(x[2])}</span></div>`).join('');
@@ -398,7 +413,7 @@ function mus(){const t=T[ti];$('stl').textContent=t[0];$('sar').textContent=t[1]
 /* 실제 음악: music/1.mp3 ~ music/5.mp3 (곡 순서대로). 파일이 없으면 소리 없이 재생바만 움직임 */
 const AUDIO=new Audio();AUDIO.preload='metadata';let aok=true,asrc='';
 AUDIO.addEventListener('error',()=>{aok=false});
-AUDIO.addEventListener('loadedmetadata',()=>{if(isFinite(AUDIO.duration)&&AUDIO.duration>0){T[ti][2]=Math.round(AUDIO.duration);mus()}});
+AUDIO.addEventListener('loadedmetadata',()=>{if(isFinite(AUDIO.duration)&&AUDIO.duration>0){T[ti][2]=Math.round(AUDIO.duration);mus();msPos()}});
 /* 재생 모드: 0 전체 반복 / 1 한 곡 반복 / 2 한 곡 재생(끝나면 정지) */
 let rmode=0;const RM=['🔁 전체 반복','🔂 한 곡 반복','▶ 한 곡 재생'];
 function rmUpdate(){$('rm').textContent=RM[rmode]}
@@ -412,14 +427,18 @@ function tick(){
  if(aok&&!AUDIO.paused)pos=AUDIO.currentTime;
  else{pos+=.25;if(pos>=T[ti][2]){trackEnded();return}}
  mus()}
-function play(v){pl=v;clearInterval(pt);
+function play(v){pl=v;msState();clearInterval(pt);
  if(pl){useTrack();if(aok)AUDIO.play().catch(()=>{aok=false});pt=setInterval(tick,250)}
  else AUDIO.pause();
- mus()}
+ mus();msPos()}
 const tog=()=>play(!pl);$('pp').onclick=tog;$('mp').onclick=tog;
 $('nt').onclick=()=>{ti=(ti+1)%T.length;pos=0;pl?play(true):mus()};$('pr').onclick=()=>{ti=(ti+T.length-1)%T.length;pos=0;pl?play(true):mus()};
-$('prog').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();pos=Math.floor((e.clientX-r.left)/r.width*T[ti][2]);if(aok&&asrc&&AUDIO.readyState>0)AUDIO.currentTime=pos;mus()};
+$('prog').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();pos=Math.floor((e.clientX-r.left)/r.width*T[ti][2]);if(aok&&asrc&&AUDIO.readyState>0)AUDIO.currentTime=pos;mus();msPos()};
 $('rm').onclick=()=>{rmode=(rmode+1)%3;rmUpdate()};rmUpdate();
+if(MS_OK){const h=(a,f)=>{try{navigator.mediaSession.setActionHandler(a,f)}catch(e){}};
+ h('play',()=>play(true));h('pause',()=>play(false));
+ h('previoustrack',()=>$('pr').click());h('nexttrack',()=>$('nt').click());
+ h('seekto',d=>{if(d&&d.seekTime!=null){pos=Math.max(0,Math.min(d.seekTime,T[ti][2]));if(aok&&asrc&&AUDIO.readyState>0)AUDIO.currentTime=pos;mus();msPos()}})}
 $('mtl').onclick=$('oa').onclick=()=>show('music');mus();
 
 $('bgyes').onclick=()=>{$('bgmask').classList.add('off');play(true)};
