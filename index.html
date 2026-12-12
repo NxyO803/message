@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#dbe3ee">
-<title>메신저 • 2학기 초</title>
+<title>메신저 • @NxyO803</title>
 <style>
 :root{--ink:#1f2633;--muted:#6b7587;--blue:#6f93c4;--navy:#34445d}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -164,7 +164,7 @@ svg{display:block}
   <div class="island"></div>
 
   <div class="home" id="home">
-    <div class="mini glass"><div class="art" id="oa">🎵</div><div class="mt"><b id="mtl" data-o="1">밤 열한 시의 건반</b><div class="bar"><i id="mbar"></i></div></div><button class="pbtn" id="mp">▶</button></div>
+    <div class="mini glass"><div class="art" id="oa">🎵</div><div class="mt"><b id="mtl" data-o="1">우연이라는 이름의 빌미</b><div class="bar"><i id="mbar"></i></div></div><button class="pbtn" id="mp">▶</button></div>
     <div class="wcal glass" id="wcal"><div class="whd"><button id="wpv">‹</button><b id="wct"></b><button id="wnx">›</button></div><div class="wwk" id="wwk"></div><div class="wg" id="wg"></div></div>
     <div class="dock">
       <div class="ico" style="background:#7fd49a" data-a="tel">📞</div>
@@ -219,17 +219,17 @@ svg{display:block}
 
 <script>
 const R={
- chae:{n:'설채이',e:'🍬',bg:'#f7c7d4',t:'오후 4:08',g:0,m:[['채이','야야 단톡 봤어요??'],['채이','과 단톡 지금 난리 났는데'],['채이','너 폰 뒤에 끼워 다니는 증사, 노태하 선배 거라던데요?'],['채이','얼른 학과방 봐요 얼른!!']]},
- dept:{n:'2x학번 XX학과',e:'🎓',bg:'#bcd1ea',t:'오후 4:07',g:1,cnt:87,m:[['김민재','노태하 선배 증사 들고 다니는 애 우리 과라며?'],['박서연','3학년 노태하? 연애 소문 한 번도 없던 그 선배?'],['김민재','ㅇㅇ 그 선배'],['한도윤','누군데 누군데ㅋㅋㅋ'],['박서연','채이가 아는 눈치던데'],['설채이','나 아는데 말 못 함 ㅋㅋㅋㅋ']]},
- notice:{n:'XX학과 2x학번 공지방',e:'📢',bg:'#f2d98f',t:'오후 3:45',g:1,cnt:112,m:[['학생회','[공지] 2학기 수강신청 정정 기간은 이번 주 금요일 18시까지입니다.'],['학생회','[공지] 개강총회 사진은 드라이브에서 확인해 주세요.']]},
- team:{n:'교양 팀플 3조',e:'📚',bg:'#c7e3cf',t:'오후 4:00',g:1,cnt:5,rs:'.',noReset:1,m:[['이도윤','안녕하세요 3조 조장입니다! 발표자 정해야 하는데 혹시 하실 분?'],['.','발표는 제가 할게요.']],
-  hold:[['.','자기가 PPT 해 줄 거죠?'],['한도윤','??????'],['이도윤','자기…?'],['.','자료는 제가 구해 올게요. 학식 앞에서 봐요.']],
-  s:[[['PPT','저희 그럼 수업 전에 한번 볼까요.']],[['네','다음주 수업 전날에 모이죠.']]],
+ chae:{n:'설채이',e:'🍬',bg:'#f7c7d4',t:'오후 4:08',g:0,m:[['채이','단톡 봤어??'],['채이','과 단톡 지금 난리 났는데'],['채이','폰 뒤에 끼워 다니는 증사, 밴드부 노태하라던뎅!?'],['채이','얼른 학과방 봐!! 얼른!!']]},
+ dept:{n:'2x학번 공지방',e:'🎓',bg:'#bcd1ea',t:'오후 4:07',g:1,cnt:87,m:[['김민재','노태하 증사 들고 다니는 애 우리 과라며?'],['박서연','노태하? 밴드부 동아리?'],['김민재','ㅇㅇ 맞음'],['한도윤','남자냐? 관심없다ㅋㅋ '],['박서연','설채이가 누군지 아는거 아냐?'],['설채이','글쎄~ 알아도 안 알려줄래 ㅎ']]},
+ notice:{n:'XX학과 공지방',e:'📢',bg:'#f2d98f',t:'오후 3:45',g:1,cnt:112,m:[['학생회','[공지] 2학기 수강신청 정정 기간은 이번 주 금요일 18시까지입니다.'],['학생회','[공지] 개강총회 사진은 드라이브에서 확인해 주세요.']]},
+ team:{n:'교양 팀플 3조',e:'📚',bg:'#c7e3cf',t:'오후 4:00',g:1,cnt:5,rs:'.',noReset:1,m:[['이지훈','안녕하세요 3조 조장입니다! 발표자 정해야 하는데 혹시 하실 분?'],['.','발표는 제가 할게요.']],
+  hold:[['.','자기가 PPT 하면 빨리 끝나겠네요'],['한도윤','엄'],['이지훈','아 예?'],['.','아 죄송해요 ㅎㅎ 잘못 보냈네요']],
+  s:[[['PPT','저희 그럼 수업 전에 한번 볼까요?']],[['네','다음주 수업 전날에 한 번 모이죠']]],
   done(){gate=true;sysNote(GUIDE,4500)}},
- ad:{n:'광고방',e:'🏷️',bg:'#e3e6ec',t:'오전 11:30',g:0,m:[['광고','(광고) 초코우유 1+1 편의점 이번 주 한정'],['광고','(광고) 학교 앞 카페 신메뉴 오픈! 주말 한정 디저트']]},
- mom:{n:'엄마',e:'🌷',bg:'#f8d4c4',t:'오전 9:02',g:0,m:[['엄마','밥은 먹고 다니니','','오전 8:51'],['엄마','학교는 어때. 친구는 좀 사귀었어?','','오전 8:51'],['나','잘 먹고 다녀, 걱정 마','me','오전 8:58'],['엄마','그래 그래. 용돈 부족하면 말해.','','오전 9:00'],['나','사랑해 엄마','me','오전 9:01'],['엄마','엄마도. 따뜻하게 입고 다녀.','','오전 9:02']]},
- friend:{n:'지아',e:'🧸',bg:'#e7d3ef',t:'오전 8:40',g:0,m:[['지아','야 학교 어때ㅠㅠ 나 과제 죽겠다','','오전 8:38'],['지아','너 요즘 연락 없다? 설마 연애함?? ㅋㅋ','','오전 8:40']],
-  s:[[['연애는 무슨ㅋㅋㅋ','ㅋㅋㅋㅋ 근데 왜 답이 이렇게 느림 수상한데'],['…비밀','헐 진짜야??? 누구 누구 누구'],['과제나 해라ㅋㅋ','ㅠㅠ 알겠어.. 근데 나중에 다 불어라']],[['나중에 말해줄게','오 말해준대 기다린다 ㅋㅋ'],['진짜 아니라니까','그 말투 더 수상한데?ㅋㅋ'],['과제 끝내고 연락해','알겠음!! 화이팅 ㅠㅠ']]]},
+ ad:{n:'XX대학교 알리미',e:'🏷️',bg:'#e3e6ec',t:'오전 11:30',g:0,m:[['광고','(광고) 초코우유 1+1 편의점 이번 주 한정'],['광고','(광고) 교내 카페 신메뉴 오픈! 수요일 한정 디저트']]},
+ mom:{n:'엄마',e:'🌷',bg:'#f8d4c4',t:'오전 9:02',g:0,m:[['엄마','밥은 먹고 다니니','','오전 8:51'],['엄마','학교는 어때.','','오전 8:51'],['나','잘 먹고 다녀, 걱정 마','me','오전 8:58'],['엄마','그래 그래. 용돈 부족하면 말해.','','오전 9:00'],['나','사랑해 엄마','me','오전 9:01'],['엄마','엄마도. 우리 딸 사랑해','','오전 9:02']]},
+ friend:{n:'지수',e:'🧸',bg:'#e7d3ef',t:'오전 8:40',g:0,m:[['지수','야 2학기 조졌다 벌써ㅠㅠ 과제 개빡세 진짜루','','오전 8:38'],['지아','너 요즘 연락이 뜸하다? 설마 연애함?? ㅋㅋ','','오전 8:40']],
+  s:[[['연애는 무슨ㅋㅋㅋ','근데 왜 답이 이렇게 느림?? 수상해 너'],['…비밀','헐 진짜야??? 누구 누구 누구'],['뻘소리 그만하고 과제나 하러가','ㅠㅠ 매정하다 매정해 근데 진짜면 나중에 다 불어라 엉?']],[['나중에 말해줄게','ㅁㅊ 나 개큰기대할게?'],['진짜 아니라니까','강한 부정은 강한 긍정이랬어'],['과제 끝내고 연락해','넹']]]},
  dot:{n:'.',e:'🥛',bg:'#8b6b52',t:'방금',g:0,m:[['.','지금 뭐 해요']]}
 };
 ['friend'].forEach(k=>{R[k].n0=R[k].m.length;R[k].gen=0});
@@ -333,7 +333,7 @@ function startLN(){if(started)return;started=true;const r=LN.slice(5);r.forEach(
 addEventListener('pointerdown',()=>{try{navigator.vibrate&&navigator.vibrate(1)}catch(e){}},{once:true});
 
 /* phone */
-$('tbody').innerHTML=[['mom','엄마','🌷','#f8d4c4','부재중 전화','오전 9:00'],['friend','지아','🧸','#e7d3ef','부재중 전화','오전 8:38']].map(r=>`<div class="row" data-k="${r[0]}"><div class="av" style="background:${r[3]}">${r[2]}</div><div class="rt"><div class="rn"><b style="color:#d4566a">${r[1]}</b></div><div class="rp">${r[4]}</div></div><div class="rm"><span>${r[5]}</span></div></div>`).join('');
+$('tbody').innerHTML=[['mom','엄마','🌷','#f8d4c4','부재중 전화','오전 9:00'],['friend','지수','🧸','#e7d3ef','부재중 전화','오전 8:38']].map(r=>`<div class="row" data-k="${r[0]}"><div class="av" style="background:${r[3]}">${r[2]}</div><div class="rt"><div class="rn"><b style="color:#d4566a">${r[1]}</b></div><div class="rp">${r[4]}</div></div><div class="rm"><span>${r[5]}</span></div></div>`).join('');
 
 /* list swipe bounce */
 (()=>{const b=$('lbody'),r=$('rooms');let x0=null,y0=0,m=0;
@@ -375,7 +375,7 @@ $('wpv').onclick=e=>{e.stopPropagation();mi=(mi+2)%3;selD=null;cal()};$('wnx').o
 $('pv').onclick=()=>{mi=(mi+2)%3;selD=null;cal()};$('nx').onclick=()=>{mi=(mi+1)%3;selD=null;cal()};cal();
 
 /* music */
-const T=[['밤 열한 시의 건반','연습 녹음 · 1',192],['학식 앞에서','연습 녹음 · 2',165],['느린 오후','연습 녹음 · 3',208]];
+const T=[['우연이라는 이름의 빌미','연습 녹음 · 1',192],['달콤한 거짓말의 온도','연습 녹음 · 2',165],['느린 오후','연습 녹음 · 3',208]];
 let ti=0,pos=0,pl=false,pt=null;const fm=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 function mus(){const t=T[ti];$('stl').textContent=t[0];$('sar').textContent=t[1];$('td').textContent=fm(t[2]);$('mtl').textContent=t[0];
  const p=pos/t[2]*100+'%';$('pbar').style.width=p;$('mbar').style.width=p;$('tc').textContent=fm(pos);
