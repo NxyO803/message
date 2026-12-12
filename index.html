@@ -368,7 +368,7 @@ $('tbody').innerHTML=[['mom','엄마','🌷','#f8d4c4','부재중 전화','오�
  b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end)})();
 
 /* memo */
-const N=[['시간표','이번 학기 시간표\n월 · 교양 (팀플)\n수 · 전공 2과목\n금 · 공강\n\n※ 수강 정정은 금요일 18시까지'],['교양 팀플 3조','발표 – 노태하 선배\nPPT – ??? (자기가…?)\n자료 – 학식 앞에서 만나기'],['사야 할 것','초코우유\n포스트잇\n충전 케이블']];
+const N=[['시간표','이번 학기 시간표\n월 · 교양 팀플\n수 · 전공 2과목\n금 · 공강\n\n※ 수강 정정은 금요일 18시까지'],['교양 팀플 3조','발표 – 노태하\nPPT – 나\n자료 – 9월 8일에 조별 모임'],['사야 할 것','교내 편의점 초코우유\n학생회관 카페 신메뉴\n다이소 충전 케이블']];
 function memoList(){$('ndet').style.display='none';$('mlist').style.display='block';$('mh').textContent='메모';
  $('mlist').innerHTML=N.map((n,i)=>`<div class="note" data-i="${i}"><b>${n[0]}</b><p>${n[1].split('\n')[0]}</p></div>`).join('');
  document.querySelectorAll('.note').forEach(e=>e.onclick=()=>{const n=N[+e.dataset.i];$('mlist').style.display='none';$('ndet').style.display='block';$('ndet').textContent=n[1];$('mh').textContent=n[0]})}
