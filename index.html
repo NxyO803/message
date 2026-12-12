@@ -389,10 +389,10 @@ $('pv').onclick=()=>{mi=(mi+2)%3;selD=null;cal()};$('nx').onclick=()=>{mi=(mi+1)
 
 /* music */
 const T=[['우연이라는 이름의 빌미','연습 녹음 · 1',178],['달콤한 거짓말의 온도','연습 녹음 · 2',174],['가면 뒤의 온도 차','연습 녹음 · 3',182],['어긋난 시나리오','연습 녹음 · 4',169],['새벽을 건너는 진심','연습 녹음 · 5',149]];
-/* 커버: music/cover1.jpg ~ cover5.jpg(곡별) → 없으면 music/cover.jpg(공통) → 없으면 이모지. png도 가능 */
+/* 커버: music/cover1.jpg ~ cover5.jpg(곡별) → 없으면 music/cover.jpg(공통) → 없으면 이모지. jpg·jpeg·png·webp 가능(소문자 확장자) */
 const CV={};let cvTi=-1;
 function findCover(i,cb){if(i in CV){cb(CV[i]);return}
- const c=['music/cover'+(i+1)+'.jpg','music/cover'+(i+1)+'.png','music/cover.jpg','music/cover.png'];
+ const ex=['jpg','jpeg','png','webp'],c=[];ex.forEach(x=>c.push('music/cover'+(i+1)+'.'+x));ex.forEach(x=>c.push('music/cover.'+x));
  (function next(k){if(k>=c.length){CV[i]='';cb('');return}
   const im=new Image();im.onload=()=>{CV[i]=c[k];cb(c[k])};im.onerror=()=>next(k+1);im.src=c[k]})(0)}
 /* 잠금 화면·제어센터 연동 (Media Session) */
