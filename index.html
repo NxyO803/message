@@ -196,7 +196,7 @@ svg{display:block}
 .ck span{flex:1;transition:color .2s}
 .ck.on span{text-decoration:line-through;color:#a89b73}
 /* 캘린더 하단 문구 */
-.home .made{position:absolute;left:50%;bottom:139px;transform:translateX(-50%);padding:7px 18px;border-radius:999px;background:rgba(255,255,255,.5);border:1px solid rgba(70,85,109,.35);color:#46556d;font-size:12.5px;font-weight:800;letter-spacing:.3px;white-space:nowrap;pointer-events:none}
+.home .made{position:absolute;left:50%;bottom:139px;transform:translateX(-50%);padding:7px 18px;border-radius:999px;background:rgba(255,255,255,.5);border:1px solid rgba(70,85,109,.35);color:#46556d;font-size:12.5px;font-weight:800;letter-spacing:.3px;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
 /* 캘린더: 주 단위 막대 */
 .cg{display:block}.wkh{display:grid;grid-template-columns:repeat(7,1fr)}
 .wk{position:relative;display:grid;grid-template-columns:repeat(7,1fr);min-height:0}
@@ -204,6 +204,13 @@ svg{display:block}
 .evl .ev{margin:0 1px;padding:0 4px;height:12px;line-height:12px;text-align:left;font-size:9px;font-weight:600}
 .evl .ev.mo{background:none;text-align:center;color:#6b7587;padding:0}
 .cg .d.hol,.wg .d.hol{color:#d4566a}
+
+/* made by easter egg */
+.home .made.pop{animation:madepop .45s cubic-bezier(.3,1.6,.5,1),madebuzz .4s .05s}
+@keyframes madepop{0%{transform:translateX(-50%) scale(1)}35%{transform:translateX(-50%) scale(1.14)}100%{transform:translateX(-50%) scale(1)}}
+@keyframes madebuzz{0%,100%{translate:0}20%{translate:-3px 0}40%{translate:3px 0}60%{translate:-2px 0}80%{translate:2px 0}}
+.egg{position:absolute;left:50%;bottom:182px;z-index:40;width:max-content;max-width:300px;transform:translateX(-50%) translateY(8px) scale(.85);opacity:0;visibility:hidden;pointer-events:none;padding:11px 16px;border-radius:18px;background:rgba(255,255,255,.92);box-shadow:0 8px 24px rgba(40,55,85,.25);color:#34445d;font-size:13px;font-weight:700;line-height:1.45;text-align:center;word-break:keep-all;transition:transform .35s cubic-bezier(.3,1.5,.5,1),opacity .25s,visibility .25s}
+.egg.on{opacity:1;visibility:visible;transform:translateX(-50%) none}
 </style>
 </head>
 <body>
@@ -216,7 +223,8 @@ svg{display:block}
   <div class="home" id="home">
     <div class="mini glass"><div class="art" id="oa">🎵</div><div class="mt"><b id="mtl" data-o="1">우연이라는 이름의 빌미</b><div class="bar"><i id="mbar"></i></div><div class="mtm"><span id="mc">0:00</span><span id="md">0:00</span></div></div><button class="pbtn" id="mp">▶</button></div>
     <div class="wcal glass" id="wcal"><div class="whd"><button id="wpv">‹</button><b id="wct"></b><button id="wnx">›</button></div><div class="wwk" id="wwk"></div><div class="wg" id="wg"></div></div>
-    <div class="made">made by @NxyO803</div>
+    <div class="made" id="made">made by @NxyO803</div>
+    <div class="egg" id="egg">추가로 이스터에그를 업데이트 할 예정이에요!<br>문제가 있다면 댓글로 알려주세용</div>
     <div class="dock">
       <div class="ico" style="background:#7fd49a" data-a="tel">📞</div>
       <div class="ico msgr" data-a="list"><svg><use href="#bub"/></svg><span class="badge" id="hbadge">0</span></div>
@@ -702,6 +710,13 @@ function loadVisitorCount(){
   .catch(function(){$('visitorTotal').textContent='—'});
 }
 loadVisitorCount();
+
+/* made by easter egg */
+(()=>{const m=$('made'),g=$('egg');let t1=null;
+ m.addEventListener('click',()=>{
+  m.classList.remove('pop');void m.offsetWidth;m.classList.add('pop');
+  try{navigator.vibrate&&navigator.vibrate([30,40,30])}catch(e){}
+  g.classList.add('on');clearTimeout(t1);t1=setTimeout(()=>{g.classList.remove('on');m.classList.remove('pop')},2000)})})();
 </script>
 </body>
 </html>
