@@ -98,7 +98,7 @@ svg{display:block}
 .rp{margin-top:3px;font-size:14px;color:#6b7587;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rm{display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:12px;color:#8a94a6;flex:none}
 .rm .badge{position:static;border:0;height:21px;min-width:21px;font-size:12.5px}
-.dotrow{background:rgba(255,255,255,.7)}
+
 
 /* chat */
 .cbody{flex:1;overflow-y:auto;scrollbar-width:none;padding:8px 14px 20px}
@@ -108,6 +108,7 @@ svg{display:block}
 .who{font-size:12.5px;color:#4a5870;margin:0 0 3px 2px}
 .bub{background:#fff;border-radius:4px 16px 16px 16px;padding:9px 12px;font-size:15px;line-height:1.4;max-width:230px;word-break:keep-all;box-shadow:0 1px 3px rgba(40,55,85,.08)}
 .bt{align-self:flex-end;font-size:11px;color:#51627d;white-space:nowrap}
+.uc{display:block;font-weight:800;font-size:11.5px;line-height:1.15;color:#e6a800;margin-bottom:1px}.m.me .bt{text-align:right}
 .bub.del{background:rgba(255,255,255,.55);color:#7a8599;font-style:italic}
 .m.solo .av{display:none}.m.cont{margin-top:-4px}.m.cont .av{visibility:hidden}.m.cont .who{display:none}
 .m.me{flex-direction:row-reverse}.m.me .av,.m.me .who{display:none}.m.me .bub{background:#ffe27a;border-radius:16px 4px 16px 16px}
@@ -126,9 +127,11 @@ svg{display:block}
 .bgbox{width:78%;padding:26px 22px 20px;border-radius:26px;background:rgba(255,255,255,.94);text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.25)}
 .bgt{font-size:18px;font-weight:800;color:#263247}.bgs{margin-top:8px;font-size:13px;color:#6b7587;line-height:1.5}
 .bgbtns{display:flex;gap:10px;margin-top:20px}.bgbtns button{flex:1;padding:13px 0;border-radius:16px;font-size:16px;font-weight:800;background:#edf1f6;color:#46556d}.bgbtns #bgyes{background:var(--blue);color:#fff}
-.sysbar{position:absolute;z-index:70;left:50%;top:58px;transform:translate(-50%,-24px);max-width:84%;padding:9px 18px;border-radius:999px;background:rgba(24,28,40,.9);color:#fff;font-size:13.5px;font-weight:600;white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility 0s .45s}
-.sysbar.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}
-.toast{position:absolute;z-index:60;left:10px;right:10px;top:56px;opacity:0;visibility:hidden;transform:translateY(-30px);transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility 0s .5s}
+.sysbar{position:absolute;z-index:90;left:50%;top:63%;transform:translate(-50%,18px) scale(.94);width:calc(100% - 56px);max-width:330px;padding:18px 20px;border-radius:24px;background:rgba(24,28,40,.95);color:#fff;font-size:16px;font-weight:800;line-height:1.45;text-align:center;word-break:keep-all;border:1.5px solid rgba(255,255,255,.3);opacity:0;visibility:hidden;pointer-events:none;box-shadow:0 14px 36px rgba(0,0,0,.4),0 0 0 5px rgba(255,214,102,.28);transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .25s,visibility 0s .4s}
+.sysbar.on{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1);transition-delay:0s}
+.phone.shake{animation:gshake .4s}
+@keyframes gshake{0%,100%{translate:0}15%{translate:-4px 1px}35%{translate:4px -1px}55%{translate:-3px 0}75%{translate:3px 0}}
+.toast{position:absolute;z-index:60;left:10px;right:10px;top:56px;touch-action:none;opacity:0;visibility:hidden;transform:translateY(-30px);transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility 0s .5s}
 .toast.on{opacity:1;visibility:visible;transform:none;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .3s}
 .toast .notif{animation:none;align-items:flex-start;padding:11px 14px;background:rgba(255,255,255,.88);box-shadow:0 10px 30px rgba(40,55,85,.28)}
 .toast .t p{white-space:normal;overflow:visible;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;line-height:1.35}
@@ -177,7 +180,7 @@ svg{display:block}
 <svg width="0" height="0" style="position:absolute"><symbol id="bub" viewBox="0 0 24 24"><path d="M12 3C6.5 3 2.5 6.6 2.5 11c0 2.5 1.3 4.6 3.4 6l-.8 3.6 4-2.200c.9.2 1.9.3 2.900.3 5.500 0 9.500-3.600 9.500-7.700S17.500 3 12 3z"/></symbol><symbol id="bk" viewBox="0 0 11 18"><path d="M9.500 1.500 2 9l7.500 7.500" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ua" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10.500a5.500 5.500 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 <div class="phone" id="phone">
   <div class="wallpaper"></div>
-  <div class="status"><div class="st-l">4:09</div><div class="st-mid"></div><div class="st-r"><svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/></svg></div></div>
+  <div class="status"><div class="st-l" id="stclk">4:09</div><div class="st-mid"></div><div class="st-r"><svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/></svg></div></div>
   <div class="island"></div>
 
   <div class="home" id="home">
@@ -234,7 +237,7 @@ svg{display:block}
 
   <div class="toast" id="toast"><div class="notif glass" id="tb"><div class="ico msgr"><svg><use href="#bub"/></svg></div><div class="t"><div class="r"><span>메신저</span><span>지금</span></div><b id="tn"></b><p id="tp"></p></div></div></div>
 
-  <div class="lock" id="lock"><div class="lshade"></div><div class="ldate">9월 3일 목요일</div><div class="lclock">4:09</div>
+  <div class="lock" id="lock"><div class="lshade"></div><div class="ldate">9월 3일 목요일</div><div class="lclock" id="lclk">4:09</div>
     <div class="nlist" id="nlist"></div>
     <div class="lhint">화면을 터치해 열기</div></div>
   <div class="indicator" id="ind"><i></i></div>
@@ -242,40 +245,47 @@ svg{display:block}
 
 <script>
 const R={
- chae:{n:'설채이',e:'🍬',bg:'#f7c7d4',t:'오후 4:08',g:0,m:[['채이','속보 속보!!'],['채이','아니 글쎄 폰 뒤에 끼워 다니는 증사 밴드부 노태하 라던뎅!?'],['채이','이거 실화야?'],['채이','알고 있었어용?!?!?']]},
+ chae:{n:'설채이',e:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="38" height="38"><path d="M4.500 14.500 15 21.500v5L4.500 33.500Q2 24 4.500 14.500Z" fill="#fff" stroke="#e0507a" stroke-width="1.500" stroke-linejoin="round"/><path d="M43.500 14.500 33 21.500v5l10.500 7Q46 24 43.500 14.500Z" fill="#fff" stroke="#e0507a" stroke-width="1.500" stroke-linejoin="round"/><circle cx="24" cy="24" r="11.500" fill="#ff6b94" stroke="#d93d69" stroke-width="1.500"/><path d="M15 19.500Q24 13.500 33 19.500M13.800 25.500Q24 19.500 34.200 25.500M17 31Q24 26.500 31 31" stroke="#fff" stroke-width="2.200" fill="none" stroke-linecap="round" opacity=".9"/><ellipse cx="19" cy="18.500" rx="3.200" ry="1.800" fill="#fff" opacity=".55" transform="rotate(-35 19 18.500)"/></svg>',bg:'#f7c7d4',t:'오후 4:08',g:0,m:[['채이','속보 속보!!'],['채이','아니 글쎄 폰 뒤에 끼워 다니는 증사 밴드부 노태하 라던뎅!?'],['채이','이거 실화야?'],['채이','알고 있었어용?!?!?']]},
  dept:{n:'2x학번 공지방',e:'🎓',bg:'#bcd1ea',t:'오후 4:07',g:1,cnt:87,m:[['김민재','노태하 증사 들고 다니는 애 우리 과라며?'],['박서연','노태하? 밴드부 동아리?'],['김민재','ㅇㅇ 맞음'],['한도윤','남자냐? 관심없다ㅋㅋ '],['박서연','설채이가 누군지 아는거 아냐?'],['설채이','글쎄~ 알아도 안 알려줄래 ㅎ']]},
  notice:{n:'XX학과 공지방',e:'📢',bg:'#f2d98f',t:'오후 3:45',g:1,cnt:112,m:[['학생회','[공지] 2학기 수강신청 정정 기간은 이번 주 금요일 18시까지입니다.'],['학생회','[공지] 개강총회 사진은 학과 SNS 게시글에서 확인해 주세요.']]},
- team:{n:'교양 팀플 3조',e:'📚',bg:'#c7e3cf',t:'오후 4:00',g:1,cnt:5,rs:'.',noReset:1,m:[['이지훈','안녕하세요 3조 조장입니다! 발표자 정해야 하는데 혹시 하실 분?'],['.','발표는 제가 할게요.']],
-  hold:[['.','자기가 PPT 하면 빨리 끝나겠네요'],['한도윤','엄'],['이지훈','아 예?'],['.','아 죄송해요 ㅎㅎ 잘못 보냈네요']],
+ team:{n:'교양 팀플 3조',e:'📚',bg:'#c7e3cf',t:'오후 4:00',g:1,cnt:5,rs:'.',noReset:1,m:[],init:[['이지훈','안녕하세요 3조 조장입니다! 발표자 정해야 하는데 혹시 하실 분?','','',3],['.','발표는 제가 할게요.','','',2]],
+  hold:[['.','자기가 PPT 하면 빨리 끝나겠네요','','',3],['한도윤','엄','','',2],['이지훈','아 예?','','',2],['.','아 죄송해요 ㅎㅎ 잘못 보냈네요','','',1]],
   s:[[['PPT는 제가 만들게요','그럼 저희 수업 전에 한번 모일까요?']],[['네 그러죠','다음주 수업 전날에 한 번 모이죠']]],
-  done(){gate=true;sysNote(GUIDE,4500)}},
+  done(){phase=3;feedFriend(0);setTimeout(()=>sysNote(GUIDE,1200,true),900)}},
  ad:{n:'XX대학교 알리미',e:'🏷️',bg:'#e3e6ec',t:'오전 11:30',g:0,m:[['광고','(광고) 초코우유 1+1 학생회관 편의점 이번 주 한정'],['광고','(광고) 교내 카페 신메뉴 오픈! 수요일 한정 디저트']]},
  mom:{n:'엄마',e:'🌷',bg:'#f8d4c4',t:'오전 9:02',g:0,m:[['엄마','밥은 먹고 다니니','','오전 8:51'],['엄마','학교는 어때.','','오전 8:51'],['나','잘 먹고 다녀, 걱정 마','me','오전 8:58'],['엄마','그래 그래. 용돈 부족하면 말해.','','오전 9:00'],['나','사랑해 엄마','me','오전 9:01'],['엄마','엄마도. 우리 딸 사랑해','','오전 9:02']]},
- friend:{n:'지수',e:'🧸',bg:'#e7d3ef',t:'오전 8:40',g:0,m:[['지수','야 2학기 조졌다 벌써ㅠㅠ 과제 개빡세 진짜루','','오전 8:38'],['지수','너 요즘 연락이 뜸하다? 설마 연애함?? ㅋㅋ','','오전 8:40']],
+ friend:{n:'지수',e:'🧸',bg:'#e7d3ef',t:'',g:0,n0:2,gen:0,m:[],init:[['지수','야 2학기 조졌다 벌써ㅠㅠ 과제 개빡세 진짜루'],['지수','너 요즘 연락이 뜸하다? 설마 연애함?? ㅋㅋ']],
   s:[[['연애는 무슨ㅋㅋㅋ','근데 왜 답이 이렇게 느림?? 수상해 너'],['…비밀','헐 진짜야??? 누구 누구 누구'],['개소리 그만하고 과제나 하러가','ㅠㅠ 매정하다 매정해']],[['나중에 말해줄게','ㅁㅊ 나 개큰기대할게?'],['진짜 아니라니까','강한 부정은 강한 긍정이랬어'],['과제 끝내고 연락해','웅웅 알게또 자기얌']]]},
  dot:{n:'.',e:'🥛',bg:'#8b6b52',t:'방금',g:0,m:[['.','지금 뭐 해요']]}
 };
-['friend'].forEach(k=>{R[k].n0=R[k].m.length;R[k].gen=0});
-const order=['chae','dept','notice','team','ad','mom','friend'];
-const read=new Set(['ad','mom']);let dot=false,cur=null,taps=0,tt=null,tT=null,step={friend:0,team:0};let gate=false;const GUIDE='캘린더에 일정을 등록해보자.';let sysT=null;
-function sysNote(t,ms){const b=$('sysbar');b.textContent=t;b.classList.add('on');clearTimeout(sysT);sysT=setTimeout(()=>b.classList.remove('on'),ms||3500)}
+/* 단체방 말풍선 옆 안 읽은 사람 수 (오래된 메시지일수록 적고, 최근일수록 많음) */
+[['dept',[14,16,19,23,27,31]],['notice',[48,52]]].forEach(([k,a])=>R[k].m.forEach((x,i)=>{x[2]='';x[3]='';x[4]=a[i]}));
+R.dept.later=R.dept.m.splice(3);
+const order=['chae','dept','notice','ad','mom'];
+const read=new Set(['ad','mom']);let dot=false,cur=null,taps=0,tt=null,tT=null,step={team:0,friend:0};let phase=0,teamOn=false,teamReady=false,friendOn=false;const GUIDE='캘린더에 일정을 등록해보자.';let sysT=null;
+function shake(){P.classList.remove('buzz','shake');void P.offsetWidth;P.classList.add('shake');try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}}
+function sysNote(t,ms,quiet){const b=$('sysbar');b.textContent=t;b.classList.add('on');if(!quiet)shake();clearTimeout(sysT);sysT=setTimeout(()=>b.classList.remove('on'),ms||1200)}
+/* 진행 단계: 0 설채이 → 1 학번 공지방 → 2 교양 팀플 3조 → 3 캘린더 일정 등록 → 4 자유 */
+const ALLOW=[['chae'],['chae','dept'],['chae','dept','team'],[]];
+const roomOk=k=>phase>=4||ALLOW[phase].includes(k);
+function guideMsg(){return phase===0?'먼저 ‘설채이’ 채팅방부터 읽어보자.':phase===1?'이어서 ‘2x학번 공지방’을 읽어보자.':phase===2?(teamOn?'‘교양 팀플 3조’ 채팅방을 확인해보자.':'잠깐, 곧 새 메시지가 올 거야.'):GUIDE}
 const $=id=>document.getElementById(id),P=$('phone');
 const un=k=>read.has(k)?0:(R[k].ur??R[k].m.length);
 const total=()=>Object.keys(R).reduce((a,k)=>a+((k!=='dot'||dot)?un(k):0),0);
-function buzz(){if(cur)return;P.classList.remove('buzz');void P.offsetWidth;P.classList.add('buzz');try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}
+function buzz(f){if(cur&&!f)return;P.classList.remove('buzz');void P.offsetWidth;P.classList.add('buzz');try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}
 function badges(){const t=total(),b=$('hbadge');b.textContent=t;b.className='badge'+(t?'':' z');$('cnt').textContent=t?`안 읽은 메시지 ${t}`:'';}
 function render(){
- const ks=(dot?['dot']:[]).concat(order);
+ const ks=(dot?['dot']:[]).concat(friendOn?['friend']:[],teamOn?['team']:[],order);
  $('rooms').innerHTML=ks.map(k=>{const r=R[k],u=un(k),l=r.m[r.m.length-1];
   return `<div class="row ${k==='dot'?'dotrow':''}" data-k="${k}"><div class="av" style="background:${r.bg}">${r.e}</div><div class="rt"><div class="rn"><b>${r.n}</b>${r.cnt?`<small>${r.cnt}</small>`:''}</div><div class="rp">${l[1]}</div></div><div class="rm"><span>${r.t}</span>${u?`<span class="badge">${u}</span>`:''}</div></div>`}).join('');
  $('rooms').querySelectorAll('.row').forEach(e=>e.onclick=()=>openRoom(e.dataset.k));badges();
 }
 function bubble(k,x,i){if(x[2]==='sys')return `<div class="day" data-i="${i}" style="align-self:center;margin:10px auto">${x[1]}</div>`;
 const r=R[k],me=x[2]==='me',pv=r.m[i-1];const cont=!me&&pv&&pv[0]===x[0]&&pv[2]!=='me';
- return `<div class="m ${me?'me':''} ${r.g?'':'solo'} ${cont?'cont':''}" data-i="${i}" style="animation-delay:${me?0:i*.06}s"><div class="av" style="background:${k==='dot'?r.bg:'#fff'}">${k==='dot'?r.e:'🙂'}</div><div><div class="who">${x[0]}</div><div class="bub ${x[1]==='삭제된 메시지입니다.'?'del':''}">${x[1]}</div></div><div class="bt">${x[3]||'오후 4:09'}</div></div>`}
+ return `<div class="m ${me?'me':''} ${r.g?'':'solo'} ${cont?'cont':''}" data-i="${i}" style="animation-delay:${me?0:i*.06}s"><div class="av" style="background:${k==='dot'?r.bg:'#fff'}">${k==='dot'?r.e:'🙂'}</div><div><div class="who">${x[0]}</div><div class="bub ${x[1]==='삭제된 메시지입니다.'?'del':''}">${x[1]}</div></div><div class="bt">${x[4]?`<span class="uc">${x[4]}</span>`:''}${x[3]||'오후 4:09'}</div></div>`}
 const KW={team:[['PPT'],['네']],mom:[['먹었어','걱정','바빠'],['사랑해','끊을게']],friend:[['연애','비밀','과제'],['나중에','진짜','연락']]};
 function chips(k){const s=R[k].s,i=step[k],c=$('chips');$('reset').style.display=(s&&!s[i]&&!R[k].noReset)?'grid':'none';
- if(!(s&&s[i])){c.innerHTML='';return}
+ if(!(s&&s[i])||(k==='team'&&!teamReady)){c.innerHTML='';return}
  const w=KW[k][i];
  c.innerHTML=`<div class="hint">${w.map(x=>`<span>${x}</span>`).join('')}</div><div class="ibar" id="ibar"><input id="inp" placeholder="단어를 입력해 보세요" autocomplete="off"><button id="snd">전송</button></div>`;
  const go=()=>{const v=$('inp').value.trim(),j=w.findIndex(x=>v.toLowerCase().includes(x.toLowerCase()));
@@ -283,50 +293,95 @@ function chips(k){const s=R[k].s,i=step[k],c=$('chips');$('reset').style.display
  $('snd').onclick=go;$('inp').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}};
  const cb=$('cbody');cb.scrollTop=cb.scrollHeight}
 function push(k,x){R[k].m.push(x);const c=$('cbody');c.insertAdjacentHTML('beforeend',bubble(k,x,R[k].m.length-1));c.scrollTop=c.scrollHeight}
-function send(k,j){const o=R[k].s[step[k]][j],g=R[k].gen;$('chips').innerHTML='';R[k].t='오후 4:09';push(k,['나',o[0],'me']);step[k]++;
- setTimeout(()=>{if(R[k].gen!==g)return;const x=[R[k].rs||R[k].n,o[1]];
+function dropU(k,n){const m=R[k].m;for(let j=m.length-1;j>=0;j--){if(m[j][2]==='me'&&m[j][4]){m[j][4]=n;const e=cur===k&&document.querySelector(`#cbody .m[data-i="${j}"] .uc`);if(e)e.textContent=n;break}}}
+function send(k,j){const o=R[k].s[step[k]][j],g=R[k].gen;$('chips').innerHTML='';R[k].t=nowStr();push(k,stampM(k==='team'?['나',o[0],'me','',4]:['나',o[0],'me']));step[k]++;
+ setTimeout(()=>{if(R[k].gen!==g)return;const x=stampM(k==='team'?[R[k].rs||R[k].n,o[1],'','',2]:[R[k].rs||R[k].n,o[1]]);if(k==='team')dropU(k,2);
   if(cur===k){push(k,x);chips(k);buzz()}
   else{R[k].m.push(x);read.delete(k);badges();if($('list').classList.contains('open'))render();toast(R[k].n,o[1],k)}
   if(R[k].done&&step[k]>=R[k].s.length)R[k].done()},1100)}
 function openRoom(k){
- if(gate){sysNote(GUIDE);return}
+ if(!roomOk(k)){sysNote(guideMsg());return}
+ if(k==='chae'&&phase===0)phase=1;
+ if(k==='dept'&&phase===1){phase=2;setTimeout(()=>feedTeam(0),2000)}
  cur=k;read.add(k);delete R[k].ur;const r=R[k];hideToast();taps=0;
  $('ctitle').textContent=r.n;$('csub').textContent=r.cnt?`${r.cnt}명`:'';
  $('cbody').innerHTML='<div class="day">오늘</div>'+r.m.map((x,i)=>bubble(k,x,i)).join('');
- $('cbody').querySelectorAll('.m,.day').forEach(e=>e.style.animation='none');$('cbody').scrollTop=$('cbody').scrollHeight;chips(k);$('chat').classList.add('open');badges();if(k==='notice')runNotice();if(k==='dot')runDot();
+ $('cbody').querySelectorAll('.m,.day').forEach(e=>e.style.animation='none');$('cbody').scrollTop=$('cbody').scrollHeight;chips(k);$('chat').classList.add('open');badges();if(k==='notice')runNotice();if(k==='dot')runDot();if(k==='dept')runDept();
 }
+let deptRun=false;
+function runDept(){if(deptRun)return;deptRun=true;const r=R.dept;
+ const next=i=>{if(i>=r.later.length)return;
+  setTimeout(()=>{const x=stampM(r.later[i]);r.t=nowStr();
+   if(cur==='dept')push('dept',x);
+   else{r.m.push(x);read.delete('dept');r.ur=(r.ur||0)+1;badges();if($('list').classList.contains('open'))render()}
+   next(i+1)},i?1500:1200)};
+ next(0)}
 let dotRun=false;
-function runDot(){if(dotRun)return;dotRun=true;setTimeout(()=>{const x=['.','읽었으면 대답해요 자기'];
+function runDot(){if(dotRun)return;dotRun=true;setTimeout(()=>{const x=stampM(['.','읽었으면 대답해요 자기']);
  if(cur==='dot')push('dot',x);else{R.dot.m.push(x);read.delete('dot');badges();if($('list').classList.contains('open'))render()}},1500)}
 let noticeRun=false;
-function addMsg(k,x){if(cur===k)push(k,x);else R[k].m.push(x)}
+function addMsg(k,x){stampM(x);R[k].t=nowStr();if(cur===k)push(k,x);else R[k].m.push(x)}
 function runNotice(){if(noticeRun)return;noticeRun=true;const r=R.notice;
- setTimeout(()=>{addMsg('notice',['박서연','떠여니눈 띠드버거가 먹구시포용ㅇ']);const i=r.m.length-1;
-  setTimeout(()=>{r.m[i][1]='삭제된 메시지입니다.';
-   if(cur==='notice'){const e=document.querySelector(`#cbody .m[data-i="${i}"] .bub`);if(e){e.textContent=r.m[i][1];e.classList.add('del')}}
-   setTimeout(()=>addMsg('notice',['박서연','죄송합니다.. 방을 착각했어요']),1500)},2000)},1000)}
+ setTimeout(()=>{addMsg('notice',['박서연','떠여니눈 띠드버거가 먹구시포용ㅇ','','',71]);const i=r.m.length-1;
+  setTimeout(()=>{r.m[i][1]='삭제된 메시지입니다.';r.m[i][4]=0;
+   if(cur==='notice'){const e=document.querySelector(`#cbody .m[data-i="${i}"] .bub`);if(e){e.textContent=r.m[i][1];e.classList.add('del');const u=e.closest('.m').querySelector('.uc');if(u)u.remove()}}
+   setTimeout(()=>addMsg('notice',['박서연','죄송합니다.. 방을 착각했어요','','',69]),1500)},2000)},1000)}
 $('reset').onclick=()=>{const k=cur;if(!k||!R[k].s)return;R[k].gen++;R[k].m.length=R[k].n0;step[k]=0;openRoom(k)};
 function closeChat(){
  $('chat').classList.remove('open');cur=null;render();
  }
-function release(){gate=false;const t=R.team;t.m.push(...t.hold);t.ur=t.hold.length;read.delete('team');badges();setTimeout(arrive,800)}
-function arrive(){if(dot)return;dot=true;render();toast('.','지금 뭐 해요','dot')}
-function toast(n,p,k){if(!$('lock').classList.contains('gone'))return buzz();$('tn').textContent=n;$('tp').textContent=p;buzz();
- $('tb').onclick=()=>{if(k){show('list');openRoom(k)}};
- $('toast').classList.add('on');clearTimeout(tT);tT=setTimeout(hideToast,5200)}
+function feedTeam(i){const r=R.team,x=stampM(r.init[i]);teamOn=true;r.t=nowStr();
+ if(cur==='team'){push('team',x)}
+ else{r.m.push(x);read.delete('team');toast(r.n,x[0]+' : '+x[1],'team',true)}
+ if($('list').classList.contains('open'))render();else badges();
+ if(i<r.init.length-1)setTimeout(()=>feedTeam(i+1),2200);
+ else{teamReady=true;if(cur==='team')chips('team')}}
+function feedFriend(i){const r=R.friend,x=stampM(r.init[i]);friendOn=true;r.t=nowStr();
+ r.m.push(x);read.delete('friend');toast(r.n,x[1],'friend',true);
+ if($('list').classList.contains('open'))render();else badges();
+ if(i<r.init.length-1)setTimeout(()=>feedFriend(i+1),1800)}
+function release(){phase=4;const t=R.team;t.m.push(...t.hold.map(stampM));t.t=nowStr();t.ur=t.hold.length;read.delete('team');badges();setTimeout(arrive,800)}
+function arrive(){if(dot)return;dot=true;R.dot.m.forEach(stampM);render();toast('.','지금 뭐 해요','dot')}
+function toast(n,p,k,f){if(!$('lock').classList.contains('gone'))return buzz(f);$('tn').textContent=n;$('tp').textContent=p;buzz(f);
+ clearTimeout(dsT);{const e=$('toast');e.style.transition='';e.style.transform='';e.style.opacity=''}
+ $('tb').onclick=()=>{if(Date.now()<toastDrag)return;if(k){show('list');openRoom(k)}};
+ $('toast').classList.add('on');clearTimeout(tT);tT=setTimeout(hideToast,3000)}
 function hideToast(){$('toast').classList.remove('on')}
+/* 알림 배너: 왼쪽/오른쪽으로 밀어서 없애기 */
+let dsT=null,toastDrag=0;
+function dismissToast(d){const t=$('toast');clearTimeout(tT);t.style.transition='transform .22s ease-out,opacity .22s';t.style.transform=`translateX(${d>0?'115%':'-115%'})`;t.style.opacity='0';
+ dsT=setTimeout(()=>{t.style.transition='none';t.classList.remove('on');setTimeout(()=>{t.style.transition='';t.style.transform='';t.style.opacity=''},60)},230)}
+(()=>{const t=$('toast');let x0=null,y0=0,dx=0,drag=false,pid=null;
+ t.addEventListener('pointerdown',e=>{if(!t.classList.contains('on'))return;x0=e.clientX;y0=e.clientY;dx=0;drag=false;pid=e.pointerId;clearTimeout(tT)});
+ t.addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;const dy=e.clientY-y0;
+  if(!drag&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){drag=true;try{t.setPointerCapture(pid)}catch(_){}}
+  if(drag){t.style.transition='none';t.style.transform=`translateX(${dx}px)`;t.style.opacity=String(Math.max(.25,1-Math.abs(dx)/260))}});
+ const end=()=>{if(x0===null)return;const was=drag,d=dx;x0=null;drag=false;
+  if(was){toastDrag=Date.now()+350;
+   if(Math.abs(d)>70)dismissToast(d);
+   else{t.style.transition='transform .25s,opacity .25s';t.style.transform='';t.style.opacity='';setTimeout(()=>{t.style.transition=''},260);tT=setTimeout(hideToast,1500)}}
+  else tT=setTimeout(hideToast,3000)};
+ t.addEventListener('pointerup',end);t.addEventListener('pointercancel',end)})();
 let jb=false;
 function purgeJb(){let ch=false;Object.keys(E).forEach(k=>{const r=E[k].filter(x=>!x.includes('조별'));if(r.length!==E[k].length){ch=true;if(r.length)E[k]=r;else delete E[k]}});if(ch)save();selD=null;cal()}
 function leaveCal(){if($('cal').classList.contains('open'))purgeJb()}
 function show(id){if(id!=='cal')leaveCal();document.querySelectorAll('.app').forEach(a=>a.classList.remove('open'));$(id).classList.add('open');P.classList.add('dark');if(id==='list')render()}
 function goHome(){leaveCal();document.querySelectorAll('.app').forEach(a=>a.classList.remove('open'));P.classList.remove('dark');cur=null}
-document.querySelectorAll('[data-a]').forEach(e=>e.onclick=()=>{if(gate&&!['list','cal'].includes(e.dataset.a)){sysNote(GUIDE);return}show(e.dataset.a)});
+document.querySelectorAll('[data-a]').forEach(e=>e.onclick=()=>{const a=e.dataset.a;if(!(phase>=4||(phase===3?['list','cal']:['list']).includes(a))){sysNote(guideMsg());return}show(a)});
 document.querySelectorAll('[data-h]').forEach(e=>e.onclick=()=>{if(e.closest('#memo')&&$('ndet').style.display==='block'){memoList();return}goHome()});
 $('back').onclick=closeChat;
 $('ind').onclick=()=>{if(!$('lock').classList.contains('gone')){if(lnDone)openAfterLN();return}
- if(cur)closeChat();else goHome()};
+ if(cur){closeChat();return}
+ if(phase<3){sysNote(guideMsg());return}
+ goHome()};
 $('ctitle').onclick=()=>{if(cur!=='dot')return;taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,2500);
  if(taps>=5){taps=0;R.dot.n='태하 선배';$('ctitle').textContent='태하 선배';toast('연락처','‘태하 선배’로 저장했어요')}};
+
+/* 현재 시각 (기기 시간 기준): 상단바·잠금화면 시계, 새로 오는 메시지 시간 */
+function nowStr(){const d=new Date();let h=d.getHours();const ap=h<12?'오전':'오후';h=h%12||12;return `${ap} ${h}:${String(d.getMinutes()).padStart(2,'0')}`}
+function clockTick(){const d=new Date(),t=`${d.getHours()%12||12}:${String(d.getMinutes()).padStart(2,'0')}`;$('stclk').textContent=t;$('lclk').textContent=t}
+clockTick();setInterval(clockTick,5000);
+const stampM=x=>{if(!x[3])x[3]=nowStr();return x};
 
 /* lock */
 const LN=[
@@ -340,7 +395,7 @@ const LN=[
  {ic:'cl',app:'캘린더',t:'수강 정정 마감',p:'금요일 오후 6:00',em:'🗓️',go:'@cal'},
  {ic:'msgr',app:'메신저',t:'알림',p:'',go:'chae'}
 ];
-function unlock(){P.classList.add('unl');$('lock').classList.add('gone')}
+function unlock(){R.chae.m.forEach(stampM);R.chae.t=nowStr();P.classList.add('unl');$('lock').classList.add('gone')}
 function lockNotif(n,q){
  const d=document.createElement('div');d.className='notif glass';if(q)d.style.animation='none';
  d.innerHTML=`<div class="ico ${n.ic}">${n.em||'<svg><use href="#bub"/></svg>'}</div><div class="t"><div class="r"><span>${n.app}</span><span>지금</span></div><b>${n.t}</b><p>${n.p}</p></div>`;
@@ -386,7 +441,7 @@ function cal(){const M=MS[mi],f=new Date(2026,M-1,1).getDay(),n=new Date(2026,M,
 function sheet(){const s=$('sheet');if(!selD){s.style.display='none';return}const M=MS[mi],k=M+'-'+selD,ev=E[k]||[];s.style.display='block';
  s.innerHTML=`<b>${M}월 ${selD}일</b>${ev.map((x,i)=>`<div class="it">${x}<span data-i="${i}">삭제</span></div>`).join('')||'<div class="it" style="color:#8a94a6">일정 없음</div>'}<div class="add"><input id="ei" placeholder="일정 추가" maxlength="20"><button id="eb">추가</button></div>`;
  s.querySelectorAll('.it span').forEach(e=>e.onclick=()=>{E[k].splice(+e.dataset.i,1);save();cal()});
- const add=()=>{const v=$('ei').value.trim();if(!v)return;(E[k]=E[k]||[]).push(v);save();cal();if(gate&&k==='9-8'&&v.includes('조별')){release()}};
+ const add=()=>{const v=$('ei').value.trim();if(!v)return;(E[k]=E[k]||[]).push(v);save();cal();if(phase===3&&k==='9-8'&&v.includes('조별')){release()}};
  $('eb').onclick=add;$('ei').onkeydown=e=>{if(e.key==='Enter')add()}}
 function wcal(){const M=MS[mi],f=new Date(2026,M-1,1).getDay(),n=new Date(2026,M,0).getDate();
  $('wct').textContent=`202X년 ${M}월`;$('wwk').innerHTML='일월화수목금토'.split('').map(x=>`<div>${x}</div>`).join('');
