@@ -48,6 +48,9 @@ svg{display:block}
 .notif .ico{width:40px;height:40px;box-shadow:none}.notif .ico svg{width:24px;height:24px}
 .t{flex:1;min-width:0}.t .r{display:flex;justify-content:space-between;font-size:12px;color:#5d6a7d}
 .t p:empty{display:none}.t b{display:block;font-size:15px}.t p:empty{display:none}.t p{margin:1px 0 0;font-size:15px;color:#3b4658;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.visitor-count{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:2px 24px 8px;color:#7a8497;font-size:11px;letter-spacing:.15px}
+.visitor-count .vc-item{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.visitor-count b{font-size:12px;color:#46556d;font-variant-numeric:tabular-nums}
 .lhint{position:absolute;bottom:50px;left:0;right:0;font-size:13px;opacity:0;transition:opacity .4s}.lhint.on{opacity:.8}
 
 /* home */
@@ -177,7 +180,7 @@ svg{display:block}
   <div class="app" id="list">
     <div class="nav"><h2>채팅</h2><span class="sub" id="cnt"></span></div>
     <div class="search">🔍&nbsp; 이름, 채팅방 검색</div>
-    <div class="body" id="lbody"><div class="rooms" id="rooms"></div></div>
+    <div class="body" id="lbody"><div class="visitor-count" aria-label="방문자 통계"><span class="vc-item">TOTAL <b id="visitorTotal">—</b></span></div><div class="rooms" id="rooms"></div></div>
   </div>
   <div class="app" id="chat">
     <div class="nav"><button class="back" id="back"><svg><use href="#bk"/></svg></button><h2 id="ctitle" style="font-size:18px"></h2><span class="sub" id="csub"></span></div>
@@ -394,6 +397,21 @@ purgeJb();
 /* 창을 닫았다가 다시 열면 모든 상태를 지우고 처음 잠금 화면부터 시작 */
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 let wasHidden=false;document.addEventListener('visibilitychange',()=>{if(document.hidden)wasHidden=true;else if(wasHidden){try{location.reload()}catch(e){}}});
+
+/* visitor counter: Cloudflare Worker API */
+const VISITOR_API='/api/visitor';
+let visitorCountRequested=false;
+function loadVisitorCount(){
+ if(visitorCountRequested)return;
+ visitorCountRequested=true;
+ fetch(VISITOR_API,{method:'GET',cache:'no-store',credentials:'same-origin'})
+  .then(function(res){if(!res.ok)throw new Error('visitor api');return res.json()})
+  .then(function(data){
+   if(typeof data.total==='number')$('visitorTotal').textContent=data.total.toLocaleString('ko-KR');
+  })
+  .catch(function(){$('visitorTotal').textContent='—'});
+}
+loadVisitorCount();
 </script>
 </body>
 </html>
