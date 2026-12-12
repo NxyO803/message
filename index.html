@@ -388,14 +388,14 @@ $('wpv').onclick=e=>{e.stopPropagation();mi=(mi+2)%3;selD=null;cal()};$('wnx').o
 $('pv').onclick=()=>{mi=(mi+2)%3;selD=null;cal()};$('nx').onclick=()=>{mi=(mi+1)%3;selD=null;cal()};cal();
 
 /* music */
-const T=[['우연이라는 이름의 빌미','연습 녹음 · 1',192],['달콤한 거짓말의 온도','연습 녹음 · 2',165],['느린 오후','연습 녹음 · 3',208]];
+const T=[['우연이라는 이름의 빌미','연습 녹음 · 1',178],['달콤한 거짓말의 온도','연습 녹음 · 2',174],['가면 뒤의 온도 차','연습 녹음 · 3',182],['어긋난 시나리오','연습 녹음 · 4',169],['새벽을 건너는 진심','연습 녹음 · 5',149]];
 let ti=0,pos=0,pl=false,pt=null;const fm=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 function mus(){const t=T[ti];$('stl').textContent=t[0];$('sar').textContent=t[1];$('td').textContent=fm(t[2]);$('mtl').textContent=t[0];
  const p=pos/t[2]*100+'%';$('pbar').style.width=p;$('mbar').style.width=p;$('tc').textContent=$('mc').textContent=fm(pos);$('md').textContent=fm(t[2]);
  $('pp').textContent=$('mp').textContent=pl?'❚❚':'▶';
  $('tl').innerHTML=T.map((x,i)=>`<div class="tr ${i===ti?'on':''}" data-i="${i}"><span>${x[0]}</span><span>${fm(x[2])}</span></div>`).join('');
  document.querySelectorAll('.tr').forEach(e=>e.onclick=()=>{ti=+e.dataset.i;pos=0;play(true)})}
-/* 실제 음악: music/1.mp3, music/2.mp3, music/3.mp3 (곡 순서대로). 파일이 없으면 소리 없이 재생바만 움직임 */
+/* 실제 음악: music/1.mp3 ~ music/5.mp3 (곡 순서대로). 파일이 없으면 소리 없이 재생바만 움직임 */
 const AUDIO=new Audio();AUDIO.preload='metadata';let aok=true,asrc='';
 AUDIO.addEventListener('error',()=>{aok=false});
 AUDIO.addEventListener('loadedmetadata',()=>{if(isFinite(AUDIO.duration)&&AUDIO.duration>0){T[ti][2]=Math.round(AUDIO.duration);mus()}});
