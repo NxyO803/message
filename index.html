@@ -226,6 +226,7 @@ svg{display:block}
 .hint.hq{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .hint.hq span{padding:10px 0;text-align:center;font-size:16px;white-space:nowrap;line-height:1.2}
 .hint.hq span.s15{font-size:15px}
+.hint span.rd{color:#a3abb8;background:rgba(255,255,255,.7);font-weight:700}.hint span.rd::before{content:'✓ ';font-size:.85em}
 .hint.hq.n1,.hint.hq.n2{display:flex;justify-content:center}
 .hint.hq.n1 span,.hint.hq.n2 span{flex:0 0 calc((100% - 16px)/3)}
 
@@ -363,7 +364,7 @@ const KW={team:[['PPT'],['네']],mom:[['먹었어','걱정','바빠'],['사랑�
 function chips(k){const s=R[k].s,i=step[k],c=$('chips');if(k==='nix'&&i===1)R.nix.n1=R.nix.m.length;$('reset').style.display=(s&&!s[i]&&!R[k].noReset)?'grid':'none';
  if(!(s&&s[i])||(k==='team'&&!teamReady)){c.innerHTML='';return}
  const w=KW[k][i],hw=(R[k].hint&&R[k].hint[i])||w;
- c.innerHTML=`${hw.length?`<div class="hint hq${hw.length<3?' n'+hw.length:''}">${hw.map(x=>`<span${x==='이스터에그'?' class="s15"':''}>${x}</span>`).join('')}</div>`:''}<div class="ibar" id="ibar"><input id="inp" placeholder="단어를 입력해 보세요" autocomplete="off"><button id="snd">전송</button></div>`;
+ c.innerHTML=`${hw.length?`<div class="hint hq${hw.length<3?' n'+hw.length:''}">${hw.map(x=>{const sn=k==='nix'&&R.nix.seen&&[...R.nix.seen].some(y=>String(y).toLowerCase()===String(x).toLowerCase()),cl=[x==='이스터에그'?'s15':'',sn?'rd':''].filter(Boolean).join(' ');return `<span${cl?` class="${cl}"`:''}>${x}</span>`}).join('')}</div>`:''}<div class="ibar" id="ibar"><input id="inp" placeholder="단어를 입력해 보세요" autocomplete="off"><button id="snd">전송</button></div>`;
  const go=()=>{const v=$('inp').value.trim(),j=w.findIndex(x=>v.toLowerCase().includes(x.toLowerCase()));
   if(j<0){const b=$('ibar');b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}else send(k,j,v)};
  if(k==='nix')c.querySelectorAll('.hint span').forEach(e=>{e.style.cursor='pointer';e.onclick=()=>{$('inp').value=e.textContent;go()}});
@@ -438,7 +439,7 @@ const TAEHA='<img class="avimg" src="taeha.png" alt="태하" data-fb="💤">';
 let holdFin=false,jagiOn=false;
 function armJagi(){}
 function feedJagi(){jagiSent=true;const d=R.dot;d.n='태하';d.e=TAEHA;d.rs='태하';d.m.forEach(y=>{if(y[0]==='.')y[0]='태하'});const x=stampM(['태하','나 서운해']);d.t=nowStr();d.gen=0;
- d.s=[[['누구세요?',['누구긴 자기 애인이지ㅎㅎ','오늘도 나 기다리면 돼요?','얼른 와요 나랑 대화하러','기다리고 있을게']],['웅 자기',['ㅎ 귀여워..','오늘 하루 종일 자기 생각만 했어','얼른 나랑 대화하러 와요','보고 싶으니까']]]];
+ d.s=[[['누구세요?',['누구긴 자기 애인이지ㅎㅎ','오늘도 나 기다리면 돼요?','얼른 와요 나랑 대화하러','기다리고 있을게']],['서운해떠?',['웅ㅠ','오늘 하루 종일 자기 생각만 했어','얼른 나랑 대화하러 와요','보고 싶으니까']]]];
  if(cur==='dot'){$('ctitle').textContent=d.n;document.querySelectorAll('#cbody .who').forEach(w=>{if(w.textContent==='.')w.textContent='태하'});document.querySelectorAll('#cbody .av').forEach(a=>{a.innerHTML=d.e});push('dot',x);d.n0=d.m.length;chips('dot')}
  else{d.m.push(x);d.n0=d.m.length;read.delete('dot');d.ur=(d.ur||0)+1;toast('태하','나 서운해','dot',true);if($('list').classList.contains('open'))render();else badges()}}
 function arrive(){if(dot)return;dot=true;R.dot.m.forEach(stampM);render();toast('.','지금 뭐 해요','dot')}
@@ -638,6 +639,9 @@ function setCover(){const i=ti;msMeta('');msPos();findCover(i,u=>{if(i!==ti)retu
 let ti=0,pos=0,pl=false,pt=null;const fm=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 /* 플레이리스트: 이 기기·브라우저에만 저장(localStorage). 나머지 상태는 창을 닫으면 초기화되지만 플레이리스트는 유지 */
 const PLK='music_playlists_v1',MAXPL=3;
+/* 6번째 곡(녹음 파일) 발견 기록: 발견한 기기에서는 재입장해도 곡이 그대로 남음 */
+const FNDK='music_found6_v1',SEC6=['녹음 파일_202612xx','NxyO803 · ???',150];
+try{if(localStorage.getItem(FNDK)==='1'&&T.length<6)T.push(SEC6.slice())}catch(e){}
 let LISTS=[];try{const d=JSON.parse(localStorage.getItem(PLK)||'[]');if(Array.isArray(d))LISTS=d.filter(x=>x&&typeof x.n==='string'&&Array.isArray(x.t)).slice(0,MAXPL).map(x=>({n:x.n.slice(0,20),t:x.t.filter((v,i,a)=>Number.isInteger(v)&&v>=0&&v<T.length&&a.indexOf(v)===i)}))}catch(e){LISTS=[]}
 const plSave=()=>{try{localStorage.setItem(PLK,JSON.stringify(LISTS))}catch(e){}};
 const escH=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -781,16 +785,16 @@ function primeAudio(){if(pl||!AUDIO.paused)return;priming=true;AUDIO.muted=true;
  const done=()=>{AUDIO.muted=false;asrc='';setTimeout(()=>{priming=false},400)};
  try{const p=AUDIO.play();if(p&&p.then)p.then(()=>{AUDIO.pause();done()}).catch(done);else done()}catch(e){done()}}
 function nixHook(t){
- if(t.includes('플레이리스트에 못 보던 파일')){if(T.length<6){T.push(['녹음 파일_202612xx','NxyO803 · ???',150]);Q.push(T.length-1);plRender();mus()}}
+ if(t.includes('플레이리스트에 못 보던 파일')){if(T.length<6){T.push(SEC6.slice());try{localStorage.setItem(FNDK,'1')}catch(e){}Q.push(T.length-1);plRender();mus()}}
  else if(t==='뭔지 몰라도 잔잔해서 듣기 좋네요!'){const i=T.length-1;if(i>=5&&!(ti===i&&pl)){Q=T.map((_,k)=>k);ti=i;pos=0;play(true)}}}
-const NIX_LAST=["부족한 제 플롯에 관심을 가져 주셔서 감사합니다.", "여러분이 남겨 주신 댓글과 스냅샷 너무 즐겁게 보고 있어요.", "끝으로 이곳에 히든 이스터에그가 있으니 찾아보셔용", "빠빠잉👋🏻"];
-function nixTopicDone(j){const r=R.nix,w=r.s[1][j][0];if(w==='마지막'){r.noReset=1;r.s[2]=[["닉쏘", ["오 뭐야 어케 찾았어요?!", "완전 똑똑하신 분이시네!", "대박. 제가 이런 거 했다면 아마 댓글을 썼겠져?", "아무튼 시간내서 마지막까지 찾아주셔서 감사합니당", "당신의 시간이 저로 인해 즐거웠길 바라요." ,"사랑합니당😘"]]];KW.nix[2]=['닉쏘'];r.hint=[null,null,[]];return}
+const NIX_LAST=["제 플롯에 관심을 가져 주셔서 감사합니다!!", "여러분이 남겨 주신 댓글과 스냅샷 너무 즐겁게 보고 있어요.", "끝으로 이곳에 히든 이스터에그가 있으니 찾아보셔용", "빠빠잉👋🏻"];
+function nixTopicDone(j){const r=R.nix,w=r.s[1][j][0];if(w==='마지막'){r.noReset=1;r.s[2]=[["닉쏘", ["오 뭐야 어케 찾았어요?!", "완전 똑똑하신 분이시네!", "대박. 저라면 댓글로 물어봤을거예요.", "아무튼 시간내서 마지막까지 찾아주셔서 감사합니당", "당신의 시간이 저로 인해 즐거웠길 바라요." ,"사랑합니당😘"]]];KW.nix[2]=['닉쏘'];r.hint=[null,null,[]];return}
  (r.seen=r.seen||new Set()).add(w);if(r.seen.size>=5){const f=[['마지막',NIX_LAST]];r.s[1]=f;r.alt[0]=f;KW.nix[1]=['마지막']}}
-function askNix(){eggOn=true;egg('nixyes');const r=R.nix,x=stampM(['닉쏘','정말로요?🥺']);r.s=[[['네','어떤 주제로 대화를 해볼까요?'],['아니요','알겠어요..']]];r.alt=[[["BGM", ["bgm 들어 보셨나요?", "대학생 태하랑 어울리는 것 같나요?", "koji나 luca로 플레이시 현재 bgm이 상황에 맞게 흘러나와요.", "혹시 알아요? 인터넷 앱에서 백그라운드로 들으면서 대화를 할 수 있을지!"]], ["노태하", ["학생 태하 만나보셨나요?", "혼자 태하랑 놀 때 멘트가 찰지게 나와서 아주 만족했답니다ㅎ", "어라? 근데 플레이리스트에 못 보던 파일이 있는데요?", "뭔지 몰라도 잔잔해서 듣기 좋네요!"]], ["대학교", ["요즘 대학교는 어떤가요?", "제가 졸업한 지 벌써 n년째.. 시간 참 빠르네요", "곧 입학하실 고3 분들 수고많으셨습니다!!", "제작한 시기인 2026년 12월 xx일, 다들 전과목 B쁠 이상 나오시길🙏🏻"]], ["사이트", ["요즘 딸깍하는 세상이라 그런지 뭐든 쉽게 만들 수가 있더라구요.", "사실 전.. 코딩의 '코'자도 모른답니다?", "전 그냥 명령만 했을 뿐..ㅎ", "뭔가 말하고 나니 부끄럽네요."]], ["제작", ["어려워요. 진빠 날 때마다 머리털이 사라지는 기분이에요.", "(대충 김혜수 죽겠어요 짤)", "제가 먹고 싶은 걸 그냥 올리는 저장소인데", "이게 왜 인기가 있지? 하는 것도 많답니다ㅋ.ㅋ."]]],null];KW.nix=[['네','아니요'],['BGM','노태하','대학교','사이트','제작']];step.nix=0;r.gen=0;
+function askNix(){eggOn=true;egg('nixyes');const r=R.nix,x=stampM(['닉쏘','정말로요?🥺']);r.s=[[['네','어떤 주제로 대화를 해볼까요?'],['아니요','알겠어요..']]];r.alt=[[["BGM", ["bgm 들어 보셨나요?", "대학생 태하랑 어울리는 것 같나요?", "koji나 luca로 플레이시 현재 bgm이 상황에 맞게 흘러나와요.", "혹시 알아요? 인터넷 앱에서 백그라운드로 들으면서 대화를 할 수 있을지!"]], ["노태하", ["학생 태하 만나보셨나요?", "혼자 태하랑 놀 때 멘트가 찰지게 나와서 아주 만족했답니다ㅎ", "어라? 근데 플레이리스트에 못 보던 파일이 있는데요?", "뭔지 몰라도 잔잔해서 듣기 좋네요!"]], ["대학교", ["요즘 대학교는 어떤가요?", "제가 졸업한 지 벌써 n년째.. 시간 참 빠르네요", "곧 입학하실 고3 분들 수고많으셨습니다!!", "제작한 시기인 2026년 12월 xx일, 다들 전과목 B쁠 이상 나오시길🙏🏻"]], ["사이트", ["요즘 딸깍하는 세상이라 그런지 뭐든 쉽게 만들 수가 있더라구요.", "사실 전.. 코딩의 '코'자도 모른답니다?", "전 그냥 명령만 했을 뿐..ㅎ", "뭔가 말하고 나니 부끄럽네요."]], ["제작", ["어려워요. 찐빠 날 때마다 머리털이 사라지는 기분이에요.", "(대충 김혜수 죽겠어요 짤)", "제가 먹고 싶은 걸 그냥 올리는 저장소인데", "이게 왜 인기가 있지? 하는 것도 많답니다ㅋ.ㅋ."]]],null];KW.nix=[['네','아니요'],['BGM','노태하','대학교','사이트','제작']];step.nix=0;r.gen=0;
  r.t=nowStr();r.m=[x];r.n0=1;read.delete('nix');r.ur=(r.ur||0)+1;listRefresh();toast(r.n,'정말로요?🥺','nix')}
 
 /* made by easter egg */
-(()=>{const m=$('made'),g=$('egg');let t1=null,n=0;const MSG=['축하합니다!', '이스터에그를 하나 찾으셨습니다!'];
+(()=>{const m=$('made'),g=$('egg');let t1=null,n=0;const MSG=['축하합니다! 이스터에그를 하나 찾으셨습니다!', '이미 찾은 이스터에그예요!'];
  m.addEventListener('click',()=>{
   m.classList.remove('pop');void m.offsetWidth;m.classList.add('pop');
   try{navigator.vibrate&&navigator.vibrate([30,40,30])}catch(e){}
@@ -819,7 +823,7 @@ function allEggs(){const b=$('clearbox');$('sysbar').classList.remove('on');
  b.innerHTML='<div class="ctr">🏆</div><div class="ct1">이스터에그를<br>모두 찾았어요!</div><div class="ct2" id="ct2" style="display:none"></div>';
  b.classList.add('on');try{navigator.vibrate&&navigator.vibrate([40,60,40,60,120])}catch(e){}
  partyBurst();[450,950,1500,2150].forEach(t=>setTimeout(partyBurst,t));
- clearTimeout(clearT);clearT=setTimeout(()=>b.classList.remove('on'),8000);
+ clearTimeout(clearT);clearT=setTimeout(()=>b.classList.remove('on'),5000);
  /* 완주 순서: Cloudflare Worker가 번호를 매겨 줌 (같은 브라우저는 항상 같은 번호) */
  fetch('/api/complete',{method:'POST',cache:'no-store',credentials:'same-origin'})
   .then(r=>{if(!r.ok)throw 0;return r.json()})
