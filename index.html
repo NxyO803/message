@@ -832,7 +832,7 @@ function allEggs(){const b=$('clearbox');$('sysbar').classList.remove('on');
  /* 완주 순서: Cloudflare Worker가 번호를 매겨 줌 (같은 브라우저는 항상 같은 번호) */
  fetch('/api/complete',{method:'POST',cache:'no-store',credentials:'same-origin'})
   .then(r=>{if(!r.ok)throw 0;return r.json()})
-  .then(d=>{if(typeof d.rank!=='number')return;const e=$('ct2');if(e){e.textContent='당신은 '+d.rank.toLocaleString('ko-KR')+'번째로 찾았어요!';e.style.display='block'}})
+  .then(d=>{if(typeof d.rank!=='number')return;const e=$('ct2');if(e){e.textContent=(typeof d.total==='number'&&d.total>0)?d.total.toLocaleString('ko-KR')+'명 중 '+d.rank.toLocaleString('ko-KR')+'번째로 찾았어요!':'당신은 '+d.rank.toLocaleString('ko-KR')+'번째로 찾았어요!';e.style.display='block'}})
   .catch(()=>{})}
 $('clearbox').onclick=()=>{clearTimeout(clearT);$('clearbox').classList.remove('on')};
 </script>

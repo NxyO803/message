@@ -38,7 +38,9 @@ export default {
           'SELECT COUNT(*) AS r FROM messenger_finders WHERE rowid <= (SELECT rowid FROM messenger_finders WHERE h = ?)'
         ).bind(h).first();
         if (me && me.r > 0) rank = me.r;
-        return new Response(JSON.stringify({ rank, err }), { headers });
+        const cnt = await env.DB.prepare('SELECT COUNT(*) AS n FROM messenger_finders').first();
+        total = cnt ? cnt.n : 0;
+        return new Response(JSON.stringify({ rank, total, err }), { headers });
       }
 
       await env.DB.prepare('INSERT OR IGNORE INTO messenger_visitors (h) VALUES (?)').bind(h).run();
@@ -52,6 +54,6 @@ export default {
       err = String(e);
     }
 
-    return new Response(JSON.stringify(isComplete ? { rank, err } : { total, rank, err }), { headers });
+    return new Response(JSON.stringify(isComplete ? { rank, total, err } : { total, rank, err }), { headers });
   }
 };
