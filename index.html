@@ -228,6 +228,14 @@ svg{display:block}
 .hint.hq span.s15{font-size:15px}
 .hint.hq.n1,.hint.hq.n2{display:flex;justify-content:center}
 .hint.hq.n1 span,.hint.hq.n2 span{flex:0 0 calc((100% - 16px)/3)}
+
+/* 이스터에그 전부 찾았을 때 폭죽 + 축하 문구 */
+.clearbox{position:absolute;left:50%;top:46%;z-index:120;width:calc(100% - 64px);max-width:320px;padding:24px 22px 22px;border-radius:28px;background:rgba(255,255,255,.96);box-shadow:0 16px 44px rgba(30,45,70,.35),0 0 0 5px rgba(255,214,102,.5);text-align:center;color:#34445d;word-break:keep-all;cursor:pointer;opacity:0;visibility:hidden;transform:translate(-50%,-50%) scale(.6);transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .3s,visibility 0s .5s}
+.clearbox.on{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1);transition-delay:0s}
+.clearbox .ctr{font-size:42px;line-height:1.1;margin-bottom:8px}
+.clearbox .ct1{font-size:21px;font-weight:800;line-height:1.4}
+.clearbox .ct2{margin-top:10px;font-size:17px;font-weight:800;color:#6f93c4}
+.pf{position:absolute;z-index:115;pointer-events:none;line-height:1;will-change:transform,opacity}
 </style>
 </head>
 <body>
@@ -290,6 +298,7 @@ svg{display:block}
   <div class="bgmask" id="bgmask"><div class="bgbox"><div class="bgt">🎵 BGM을 재생하시겠습니까?</div><div class="bgs">언제든 음악을 재생 할 수 있어요!</div><div class="bgbtns"><button id="bgyes">예</button><button id="bgno">아니요</button></div></div></div>
 
   <div class="sysbar" id="sysbar"></div>
+  <div class="clearbox" id="clearbox"></div>
 
   <div class="toast" id="toast"><div class="notif glass" id="tb"><div class="ico msgr"><svg><use href="#bub"/></svg></div><div class="t"><div class="r"><span>메신저</span><span>지금</span></div><b id="tn"></b><p id="tp"></p></div></div></div>
 
@@ -326,7 +335,7 @@ const R={
 [['dept',[14,16,19,23,27,31]],['notice',[48,52]]].forEach(([k,a])=>R[k].m.forEach((x,i)=>{x[2]='';x[3]='';x[4]=a[i]}));
 R.dept.later=R.dept.m.splice(3);
 const order=['chae','dept','notice','ad','mom'];
-let jagiSent=false,eggOn=false;const found=new Set(),EGG_TOTAL=8;function egg(id){found.add(id);if(eggOn)badges()}
+let jagiSent=false,eggOn=false,allDone=false;const found=new Set(),EGG_TOTAL=8;function egg(id){found.add(id);if(eggOn)badges();if(!allDone&&found.size>=EGG_TOTAL){allDone=true;setTimeout(allEggs,900)}}
 let sStage=0,nixOn=false,nixRun=false,nixDone=false,adSent=false;
 const read=new Set(['ad','mom']);let dot=false,cur=null,taps=0,tt=null,tT=null,step={team:0,friend:0,dot:0};let phase=0,teamOn=false,teamReady=false,friendOn=false;const GUIDE='시간표 먼저 확인해야해.',TEAM_GUIDE='시간표가 어떻게 됐더라?\n어딘가 기록해 두었을 텐데.',CAL_GUIDE='캘린더에 일정을 추가하자.\n‘팀플 과제’';let ttOpened=false,calHit=false,backLock=false,guideShown=false;let sysT=null;
 function shake(){P.classList.remove('buzz','shake');void P.offsetWidth;P.classList.add('shake');try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}}
@@ -789,6 +798,34 @@ function askNix(){eggOn=true;egg('nixyes');const r=R.nix,x=stampM(['닉쏘','정
   if(sStage<1){t1=setTimeout(()=>m.classList.remove('pop'),600);return}
   g.textContent=MSG[Math.min(n++,MSG.length-1)];g.classList.add('on');egg('made');
   t1=setTimeout(()=>{g.classList.remove('on');m.classList.remove('pop')},2000)})})();
+
+/* 이스터에그 8개 모두 발견: 좌우에서 폭죽이 터지고 가운데에 축하 문구 */
+const PF=['🎉','🎊','✨','🎆','🎇','⭐','🎈','💫','🥳'];
+function partyBurst(){const W=393,H=852,g=720,D=1.7;
+ [0,1].forEach(side=>{
+  const dir=side?-1:1,x0=side?W-14:14,y0=H*(.56+Math.random()*.1);
+  const c=document.createElement('span');c.className='pf';c.textContent='🎉';c.style.cssText=`font-size:40px;left:${x0-20}px;top:${y0-20}px`;
+  c.animate([{transform:`scaleX(${-dir}) scale(.4)`,opacity:0},{transform:`scaleX(${-dir}) scale(1.25)`,opacity:1,offset:.25},{transform:`scaleX(${-dir}) scale(1)`,opacity:1,offset:.7},{transform:`scaleX(${-dir}) scale(.9)`,opacity:0}],{duration:900,easing:'ease-out',fill:'forwards'}).onfinish=()=>c.remove();
+  P.appendChild(c);
+  for(let i=0;i<18;i++){
+   const el=document.createElement('span'),fs=16+Math.random()*20;el.className='pf';el.textContent=PF[(Math.random()*PF.length)|0];
+   el.style.cssText=`font-size:${fs}px;left:${x0-fs/2}px;top:${y0-fs/2}px`;
+   const ang=(38+Math.random()*42)*Math.PI/180,sp=300+Math.random()*340,vx=dir*Math.cos(ang)*sp*.62,vy=-Math.sin(ang)*sp,rt=(Math.random()*720-360)|0,fr=[];
+   for(let k=0;k<=10;k++){const t=D*k/10;fr.push({transform:`translate(${(vx*t).toFixed(1)}px,${(vy*t+.5*g*t*t).toFixed(1)}px) rotate(${(rt*k/10)|0}deg) scale(${(.6+.5*Math.sin(Math.PI*Math.min(1,k/6))).toFixed(2)})`,opacity:k<8?1:1-(k-7)/3})}
+   el.animate(fr,{duration:D*1000,delay:(Math.random()*260)|0,easing:'linear',fill:'both'}).onfinish=()=>el.remove();
+   P.appendChild(el)}})}
+let clearT=null;
+function allEggs(){const b=$('clearbox');$('sysbar').classList.remove('on');
+ b.innerHTML='<div class="ctr">🏆</div><div class="ct1">이스터에그를<br>모두 찾았어요!</div><div class="ct2" id="ct2" style="display:none"></div>';
+ b.classList.add('on');try{navigator.vibrate&&navigator.vibrate([40,60,40,60,120])}catch(e){}
+ partyBurst();[450,950,1500,2150].forEach(t=>setTimeout(partyBurst,t));
+ clearTimeout(clearT);clearT=setTimeout(()=>b.classList.remove('on'),8000);
+ /* 완주 순서: Cloudflare Worker가 번호를 매겨 줌 (같은 브라우저는 항상 같은 번호) */
+ fetch('/api/complete',{method:'POST',cache:'no-store',credentials:'same-origin'})
+  .then(r=>{if(!r.ok)throw 0;return r.json()})
+  .then(d=>{if(typeof d.rank!=='number')return;const e=$('ct2');if(e){e.textContent='당신은 '+d.rank.toLocaleString('ko-KR')+'번째로 찾았어요!';e.style.display='block'}})
+  .catch(()=>{})}
+$('clearbox').onclick=()=>{clearTimeout(clearT);$('clearbox').classList.remove('on')};
 </script>
 </body>
 </html>
